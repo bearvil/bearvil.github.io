@@ -58,7 +58,7 @@ Each policy is a standalone page with its own branding, published under `/privac
 | Frend AI | [bearvil.github.io/privacy-policies/frend-ai-pp](https://bearvil.github.io/privacy-policies/frend-ai-pp) |
 | Touchy Fingies | [bearvil.github.io/privacy-policies/touchy-fingies-pp](https://bearvil.github.io/privacy-policies/touchy-fingies-pp) |
 | Dicty | [bearvil.github.io/privacy-policies/dicty-pp](https://bearvil.github.io/privacy-policies/dicty-pp) |
-| Bookmark-Tab Title ([source](https://github.com/bearvil/bookmark-tab-title)) | [bearvil.github.io/privacy-policies/bookmark-tab-title-pp](https://bearvil.github.io/privacy-policies/bookmark-tab-title-pp) |
+| Bookmark-Tab Title ([Chrome Web Store](https://chromewebstore.google.com/detail/bookmark-tab-title/foeboopceefdfpdllkoaknoemkfjecpa), [source](https://github.com/bearvil/bookmark-tab-title)) | [bearvil.github.io/privacy-policies/bookmark-tab-title-pp](https://bearvil.github.io/privacy-policies/bookmark-tab-title-pp) |
 
 To add one, follow [docs/guides/adding-a-privacy-policy.md](docs/guides/adding-a-privacy-policy.md): create `privacy-policies/<name>-pp.html` and add it to `PRIVACY_LINKS` in `assets/components.js`, so the navigation dropdown updates on every page.
 
