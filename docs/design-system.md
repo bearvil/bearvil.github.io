@@ -9,13 +9,13 @@ components from the real stylesheets, in the active theme.
 
 ## The idea: the page is a globe
 
-The hero shows a bear drawn with one line. It stands in the sea in front of the sun,
-and the rest of the page follows from that picture. The logo (`assets/logo.svg`) is
-the same bear as a solid mark: an orange head joined to a turquoise letter B.
+The logo (`assets/logo.svg`) is a bear: an orange head joined to a turquoise letter B.
+In the hero it stands in the sea in front of the sun, and the rest of the page follows
+from that picture.
 
-- **Sea and sun.** Turquoise carries the page. Orange is the sun: one small point
-  per view (the sun behind the bear, the arrow of the main button, the dot on the
-  page frame that sinks as you scroll).
+- **Sea and sun.** Turquoise carries the page. Orange is the accent: one small
+  point per view (the arrow of the main button, the dot on the page frame that sinks
+  as you scroll). The sun in the hero is amber, so it stays apart from the bear's head.
 - **Earth lines.** Two vertical lines (meridians) run down every page and sections
   start on horizontal ones (parallels). On page tops and in the footer the same
   lines bend, as on a globe. They are one grid: see [styling.md](styling.md#the-page-frame).
@@ -42,7 +42,7 @@ The file has four color layers, then the theme-independent scales:
 1. **Primitive palette** (`:root`): raw scales `--turquoise-50…900`,
    `--orange-50…800`, `--paper`, `--sand-300`, `--ink-600/700/900`, the dark neutrals
    `--abyss-600…950` and `--mist-100/300`, and `--green-*`, `--amber-*`,
-   `--coral-*` (300 / 500 / 700). Only the bear line, the 3D bear and the art behind
+   `--coral-*` (300 / 500 / 700). Only the 3D bear and the art behind
    the devices use primitives directly, because they look the same in both themes.
 2. **Semantic tokens, light** (`:root`): what components use.
 3. **Dark theme** (`:root[data-theme="dark"]`): re-points **only** semantic tokens.

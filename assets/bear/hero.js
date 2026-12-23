@@ -8,7 +8,7 @@
    lowers the sun. Draws only while visible; a slow device first gets fewer
    pixels, then a still picture; reduced motion always gets a still picture.
    ========================================================================= */
-import { LINE_DAY, LINE_NIGHT, calmMotion as still, kit, load, reader } from './gl.js';
+import { MARK_DAY, MARK_NIGHT, calmMotion as still, kit, load, reader } from './gl.js';
 import { BEAR_FS, BEAR_VS, QUAD_VS, SCENE_FS } from './shaders.js';
 
 const isDark = () => (document.documentElement.dataset.theme === 'dark' ? 1 : 0);
@@ -49,8 +49,8 @@ export function startHero(canvas) {
     uFoam: '--white',
     uSand: '--paper',
     uWet: '--sand-300',
-    uSunC: '--orange-300',
-    uSunD: '--orange-400',
+    uSunC: '--amber-300',
+    uSunD: '--amber-500',
     uGrat: '--turquoise-600',
     uDeep: '--turquoise-900',
   };
@@ -64,17 +64,17 @@ export function startHero(canvas) {
     uFoam: '--turquoise-300',
     uSand: '--abyss-950',
     uWet: '--abyss-900',
-    uSunC: '--orange-400',
-    uSunD: '--orange-600',
+    uSunC: '--amber-300',
+    uSunD: '--amber-500',
     uGrat: '--turquoise-200',
     uDeep: '--turquoise-900',
   };
   const names = Object.keys(day),
     A = names.map(n => rgb(day[n])),
     B = names.map(n => rgb(night[n])),
-    GA = LINE_DAY.map(rgb),
-    GB = LINE_NIGHT.map(rgb),
-    line = new Float32Array(24);
+    GA = MARK_DAY.map(rgb),
+    GB = MARK_NIGHT.map(rgb),
+    mark = new Float32Array(12);
   let dusk = isDark(),
     target = dusk;
 
@@ -101,13 +101,13 @@ export function startHero(canvas) {
       wide = r.width >= 900;
     if (wide) {
       const size = Math.min(0.54, asp * 0.31);
-      place = { water: 0.3, shore: 0.08, x: asp * 0.735, size, sunR: size * 0.43, sunX: asp * 0.735 + size * 0.3 };
+      place = { water: 0.3, shore: 0.08, x: asp * 0.735, size, sunR: size * 0.41, sunX: asp * 0.735 + size * 0.35 };
     } else {
       const text = canvas.parentElement.querySelector('.hero__text').getBoundingClientRect();
       const water = 0.2,
         room = 1 - (text.bottom - r.top) / r.height - water,
         size = Math.max(0.12, Math.min(room * 0.86, asp * 0.62));
-      place = { water, shore: 0.05, x: asp * 0.47, size, sunR: size * 0.42, sunX: asp * 0.47 + size * 0.3 };
+      place = { water, shore: 0.05, x: asp * 0.47, size, sunR: size * 0.42, sunX: asp * 0.47 + size * 0.38 };
     }
     const f = canvas.parentElement.querySelector('.wrap').getBoundingClientRect(),
       real = devicePixelRatio || 1;
@@ -120,9 +120,9 @@ export function startHero(canvas) {
     frame(performance.now());
   }
 
-  let yaw = -0.3,
+  let yaw = 0.24,
     pitch = 0,
-    wantYaw = -0.3,
+    wantYaw = 0.24,
     wantPitch = 0,
     start = 0,
     last = 0,
@@ -153,7 +153,7 @@ export function startHero(canvas) {
     const calm = still.matches || frozen;
     dusk = calm ? target : dusk + Math.sign(target - dusk) * Math.min(Math.abs(target - dusk), dt / 0.9);
     const k = ease(dusk),
-      draw = calm ? 1 : ease(Math.min(1, t / 2.4));
+      rise = calm ? 1 : Math.min(1, t / 2.6);
     yaw += (wantYaw - yaw) * Math.min(1, dt * 3);
     pitch += (wantPitch - pitch) * Math.min(1, dt * 3);
     const sway = calm ? 0 : Math.sin(t * 0.5) * 0.07;
@@ -185,9 +185,10 @@ export function startHero(canvas) {
     gl.uniform1f(bear.u('uSize'), place.size * H);
     gl.uniform1f(bear.u('uYaw'), yaw + sway);
     gl.uniform1f(bear.u('uPitch'), pitch);
-    gl.uniform1f(bear.u('uDraw'), draw);
-    for (let i = 0; i < 24; i++) line[i] = GA[(i / 3) | 0][i % 3] * (1 - k) + GB[(i / 3) | 0][i % 3] * k;
-    gl.uniform3fv(bear.u('uG'), line);
+    gl.uniform1f(bear.u('uRise'), rise);
+    gl.uniform1f(bear.u('uBob'), calm ? 0 : Math.sin(t * 0.9) * 0.01);
+    for (let i = 0; i < 12; i++) mark[i] = GA[(i / 3) | 0][i % 3] * (1 - k) + GB[(i / 3) | 0][i % 3] * k;
+    gl.uniform3fv(bear.u('uG'), mark);
     gl.uniform3fv(bear.u('uSkyC'), mixed('uSky1'));
     gl.uniform3fv(bear.u('uSeaC'), mixed('uSea0'));
     gl.bindVertexArray(vao);
@@ -235,7 +236,7 @@ export function startHero(canvas) {
   addEventListener(
     'pointermove',
     e => {
-      wantYaw = -0.1 + (e.clientX / innerWidth - 0.72) * 0.9;
+      wantYaw = 0.16 + (e.clientX / innerWidth - 0.72) * 0.75;
       wantPitch = (e.clientY / innerHeight - 0.5) * 0.22;
     },
     { passive: true },

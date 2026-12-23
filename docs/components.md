@@ -112,7 +112,7 @@ One module for every main page. It works through markup hooks:
 | `data-rise` | The block rises as one piece. |
 | `data-seen` | Gets the class `.in` when it scrolls into view, for list animations in CSS. |
 | `data-lit` | Glass catches light under the pointer (`--mx`, `--my`). |
-| `data-art="calm"` | Adds the cropped bear line and a sun, in the colors of the element's `.hue-*` class. The crops are listed in `assets/art.js`. |
+| `data-art="calm"` | Adds the cropped logo and a sun, in the colors of the element's `.hue-*` class. The crops are listed in `assets/art.js`. |
 | `<svg class="globe" data-globe>` | Draws the curved grid; `data-globe="south"` turns it upside down. |
 | `.rails__sun` | The sun on the frame follows the scroll. |
 
@@ -148,7 +148,7 @@ Small interactive previews on Home and Projects:
 | `dicty` | Follow linked words through a small dictionary. |
 | `btt` | Rename a bookmark and watch the tab title change. |
 
-`data-art` adds the cropped bear line and the sun behind the device
+`data-art` adds the cropped logo and the sun behind the device
 (`assets/art.js`). The app icon
 inside is what shows without JavaScript. Demos hold sample content only: nothing typed
 or tapped is stored or sent. Their texts use `demo.*` keys and are drawn again after a
@@ -156,12 +156,14 @@ language change. Start them with `initDemos()` from the page's module.
 
 ## The bear: `assets/bear/`
 
-The bear line as a 3D tube, drawn with plain WebGL2.
+The logo as a solid 3D mark in two parts, the orange head and the turquoise B, drawn with
+plain WebGL2. On the Home page the B rises out of the sea first, then the head joins it.
 
 | File | Role |
 |---|---|
-| `line.js` | The points of the bear line and the curve through them. Also gives the flat path for the art. |
-| `gl.js` | The tube mesh, a small program helper, and the token-to-color reader. |
+| `mark.js` | The two shapes of the logo as SVG paths. The art (`art.js`) uses them too. |
+| `mesh.js` | Turns the paths into a solid: thickness, rounded edges (`edge` per part), triangles. |
+| `gl.js` | Loads the mesh; a small program helper, the mark colors and the token-to-color reader. |
 | `shaders.js` | The shaders. |
 | `hero.js` | The Home hero: sky, sun, sea with reflection, beach. |
 | `footer.js` | The bear behind the footer panel. |
@@ -171,5 +173,5 @@ The bear line as a 3D tube, drawn with plain WebGL2.
 - It draws only while visible. A slow device gets fewer pixels first, then a still
   picture; reduced motion always gets a still picture.
 - Without WebGL2 (or if the context is lost) `html.no-gl` shows
-  `assets/bear-line.svg` over a CSS sky, sea and beach. The same picture shows
+  `assets/logo.svg` over a CSS sky, sea and beach. The same picture shows
   without JavaScript.

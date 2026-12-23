@@ -28,7 +28,7 @@
 :root {
   /* ---------------------------------------------------------------------
      1. PRIMITIVE PALETTE — raw scales. Components go through
-     the semantic tokens below; only the logo line, the bear and the art
+     the semantic tokens below; only the bear and the art
      behind the devices use a primitive on purpose (same in both themes).
      --------------------------------------------------------------------- */
 
@@ -49,7 +49,7 @@
   --orange-100: #ffe6d3;
   --orange-200: #ffcfac;
   --orange-300: #ffb783;
-  --orange-400: #ff9e5c;   /* the sun */
+  --orange-400: #ff9e5c;   /* the accent */
   --orange-500: #fb8742;
   --orange-600: #e5702c;
   --orange-700: #c65a1e;

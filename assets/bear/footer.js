@@ -3,7 +3,7 @@
    transparent canvas. It turns toward the pointer and is drawn only when it
    moves.
    ========================================================================= */
-import { LINE_NIGHT, calmMotion as still, kit, load, reader } from './gl.js';
+import { MARK_NIGHT, calmMotion as still, kit, load, reader } from './gl.js';
 import { BEAR_FS, BEAR_VS } from './shaders.js';
 
 export function startFooterBear(canvas) {
@@ -17,7 +17,7 @@ export function startFooterBear(canvas) {
   const bear = kit(gl)(BEAR_VS, BEAR_FS),
     { count } = load(gl),
     rgb = reader();
-  const line = new Float32Array(LINE_NIGHT.map(rgb).flat());
+  const mark = new Float32Array(MARK_NIGHT.map(rgb).flat());
   let W = 1,
     H = 1,
     yaw = 0.55,
@@ -29,12 +29,12 @@ export function startFooterBear(canvas) {
   gl.useProgram(bear.p);
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
-  gl.uniform3fv(bear.u('uG'), line);
+  gl.uniform3fv(bear.u('uG'), mark);
   gl.uniform3fv(bear.u('uDeep'), rgb('--turquoise-900'));
   gl.uniform3fv(bear.u('uSkyC'), rgb('--turquoise-600'));
   gl.uniform3fv(bear.u('uSeaC'), rgb('--turquoise-900'));
-  gl.uniform3fv(bear.u('uSunC'), rgb('--orange-300'));
-  gl.uniform1f(bear.u('uDraw'), 1);
+  gl.uniform3fv(bear.u('uSunC'), rgb('--amber-300'));
+  gl.uniform1f(bear.u('uRise'), 1);
   function draw() {
     raf = 0;
     yaw += (wantYaw - yaw) * 0.07;

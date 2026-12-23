@@ -29,7 +29,7 @@ Light and dark theme · Seven languages · No tracking
 - **Light and dark theme.** Follows the system setting by default; the navigation toggle stores an explicit choice. The theme is set before the first paint, so there is no flash. See [theming](docs/theming.md).
 - **Seven languages.** English, Croatian, German, Spanish, Italian, Chinese and Japanese, picked from the browser languages or the navigation menu and translated client-side with no English flash. Only English is indexed by search engines. See [i18n](docs/i18n.md).
 - **One idea.** The bear from the logo stands in the sea in front of the sun, drawn live in WebGL without a library. Thin lines run down and across every page like the lines on a globe.
-- **Token-driven design.** A "Caribbean / beach" palette (turquoise sea and an orange sun on pale paper, or on a near-black night sea in dark) and Nunito type. Every colour and scale is a CSS custom property in `assets/css/tokens.css`; the 3D bear reads its colours from there too.
+- **Token-driven design.** A "Caribbean / beach" palette (turquoise sea and orange accents on pale paper, or on a near-black night sea in dark) and Nunito type. Every colour and scale is a CSS custom property in `assets/css/tokens.css`; the 3D bear reads its colours from there too.
 - **Projects you can try.** Small interactive previews of Frend AI, Touchy Fingies, Dicty and Bookmark-Tab Title on Home and on the Projects page, with store status, privacy facts and a privacy policy link for each.
 - **Click-to-copy email** that falls back to a regular `mailto:` link when the Clipboard API is unavailable.
 - **Social previews.** Open Graph and `summary_large_image` Twitter cards with a shared 1200×630 image on the public pages.
@@ -74,11 +74,10 @@ To add one, follow [docs/guides/adding-a-privacy-policy.md](docs/guides/adding-a
 │   ├── page.js            # Entrances, curved lines, the sun on the page frame
 │   ├── home.js, work.js   # Page modules for Home and Projects
 │   ├── demos.js           # Interactive project previews
-│   ├── art.js             # The cropped bear line behind devices and cards
+│   ├── art.js             # The cropped logo behind devices and cards
 │   ├── styles-ready.js    # Waits for the stylesheets (Safari)
-│   ├── bear/              # The 3D bear: line, mesh, shaders, hero, footer
-│   ├── bear-line.svg      # Flat bear: fallback for the 3D bear
-│   ├── logo.svg           # The logo mark, used in the header
+│   ├── bear/              # The 3D bear: mark, mesh, shaders, hero, footer
+│   ├── logo.svg           # The logo mark: header, fallback for the 3D bear
 │   ├── i18n/              # boot.js, i18n.js and the hr, de, es, it, zh, ja dictionaries
 │   ├── apps/              # Project icons, 256×256 PNG
 │   ├── css/               # tokens, base, components, ui, patterns, demos and per-page styles

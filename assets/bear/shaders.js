@@ -1,32 +1,35 @@
 /* =========================================================================
-   bear/shaders.js — GLSL for the bear tube and for the hero around it.
+   bear/shaders.js — GLSL for the bear and for the hero around it.
    Every color arrives as a uniform read from tokens.css (see gl.js).
    ========================================================================= */
 
 export const BEAR_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in float u;
-uniform vec2 uRes, uBase; uniform float uSize, uYaw, uPitch; out vec3 vN; out float vU;
+uniform vec2 uRes, uBase; uniform float uSize, uYaw, uPitch, uRise, uBob; out vec3 vN,vP; out float vU;
+float soft(float a,float b){ float t=clamp((uRise-a)/(b-a),0.,1.)-1.; return 1.+t*t*(1.7*t+.7); }   /* eases out with a small overshoot */
 void main(){
-  float c=cos(uYaw), s=sin(uYaw), d=cos(uPitch), e=sin(uPitch);
+  float c=cos(uYaw), s=sin(uYaw), d=cos(uPitch), e=sin(uPitch), b=step(1.,u);
   mat3 m=mat3(1,0,0, 0,d,e, 0,-e,d)*mat3(c,0,-s, 0,1,0, s,0,c);
-  vec3 q=m*(p-vec3(0,.45,0)); q.y+=.45; vN=m*n; vU=u;
+  /* the letter comes out of the sea first, then the head beside it */
+  float up=1.-mix(soft(.28,1.),soft(0.,.72),b);
+  vec3 a=p-vec3(mix(.1,0.,b)*-up,up*1.2,0);
+  vec3 q=m*(a-vec3(0,.45,0)); q.y+=.45+uBob; vN=m*n; vP=p; vU=u;
   vec2 at=uBase+q.xy*uSize/(1.-q.z*.28);
   gl_Position=vec4(at/uRes*2.-1., -q.z*.5, 1);
 }`;
 
 export const BEAR_FS = `#version 300 es
-precision highp float; in vec3 vN; in float vU; out vec4 o;
-uniform float uDraw; uniform vec3 uG[8]; uniform vec3 uDeep,uSkyC,uSeaC,uSunC;
-/* color runs along the line: sea at the back, sand at the ear, sunset at the head and chest */
-const float S[8]=float[8](0.,.17,.31,.47,.6,.7,.82,1.);
-vec3 run(float u){ vec3 c=uG[0]; for(int i=1;i<8;i++) c=mix(c,uG[i],smoothstep(S[i-1],S[i],u)); return c; }
+precision highp float; in vec3 vN,vP; in float vU; out vec4 o;
+uniform vec3 uG[4]; uniform vec3 uDeep,uSkyC,uSeaC,uSunC;
+/* two colors per part: the head 0-1, the letter 1-2 */
+vec3 run(float u){ return u<1.?mix(uG[0],uG[1],smoothstep(0.,1.,u)):mix(uG[2],uG[3],smoothstep(0.,1.,u-1.)); }
 float box(vec2 p,vec2 c,vec2 h,float r){ vec2 d=abs(p-c)-h; return 1.-smoothstep(-r,r,max(d.x,d.y)); }
 void main(){
-  if(vU>uDraw) discard;
-  vec3 n=normalize(vN), v=vec3(0,0,1), r=reflect(-v,n);
+  /* a slight swell keeps the flat front from looking like paper */
+  vec2 swell=(vP.xy-(vU<1.?vec2(-.28,.68):vec2(.2,.46)))*vec2(.6,.5)*smoothstep(.6,1.,vN.z)*(vU<1.?1.:.6);
+  vec3 n=normalize(vN+vec3(swell,0)), v=vec3(0,0,1), r=reflect(-v,n);
   float fres=pow(1.-max(n.z,0.),3.), wrap=dot(n,normalize(vec3(-.35,.8,.5)))*.5+.5;
-  /* the hue slides with the viewing angle, like light on wet paint */
-  vec3 b=run(clamp(vU+(n.x*.5-n.y*.5)*.055,0.,1.));
+  vec3 b=run(vU);
   vec3 c=mix(b*mix(uDeep,b,.45),b,smoothstep(.08,.72,wrap));
   c+=b*b*.24*smoothstep(.5,1.,wrap);
   c=mix(c,mix(uSeaC,uSkyC,n.y*.5+.5),fres*.35);

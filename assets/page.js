@@ -10,7 +10,7 @@
      [data-rise]           block that rises as one piece
      [data-seen]           gets .in when it scrolls into view (list animations)
      [data-lit]            glass that catches light under the pointer
-     [data-art="calm"]     the cropped logo line behind the content (art.js)
+     [data-art="calm"]     the cropped logo behind the content (art.js)
      <svg data-globe>      curved meridians and parallels; "south" flips them
      .rails > .rails__sun  the page frame and its sun
    ========================================================================= */

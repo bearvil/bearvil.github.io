@@ -26,11 +26,10 @@ assets/
   page.js             # Entrances, curved grid, sun on the frame, footer bear (module)
   home.js  work.js    # Page modules for Home and Projects
   demos.js            # Interactive project demos
-  art.js              # The cropped bear line behind devices and cards
+  art.js              # The cropped logo behind devices and cards
   styles-ready.js     # Promise: the stylesheets are applied
-  bear/               # The 3D bear: line, mesh, shaders, hero, footer
-  bear-line.svg       # Flat bear: the fallback picture for the 3D bear
-  logo.svg            # The logo mark: header (works on light and dark)
+  bear/               # The 3D bear: mark, mesh, shaders, hero, footer
+  logo.svg            # The logo mark: header, and the fallback for the 3D bear
   i18n/
     boot.js           # Picks the language, sets <html lang> (sync, after theme.js)
     i18n.js           # Applies translations, <lang-switch> (defer, after components.js)
