@@ -71,6 +71,28 @@
 }
 .lit .tile { background: none; }
 
+/* ART — the bear line, cropped very close, and a sun (assets/art.js). */
+.art {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
+}
+.art path {
+  fill: none; stroke-width: 46; stroke-linecap: round; stroke-linejoin: round;
+  stroke: var(--hue-shape);
+}
+.art circle { fill: var(--hue-sun); }
+
+/* A glass cell with art on top. The art has one height, so the texts start on the
+   same line in every cell. */
+.cell[data-art] {
+  --art: 13rem; justify-content: flex-start; gap: 1.5rem; overflow: hidden; isolation: isolate;
+  padding-top: calc(var(--art) + 1.5rem);
+}
+.cell[data-art] > .tile {
+  position: absolute; top: calc(var(--art) - 72px); background: var(--color-surface); color: var(--hue-text);
+}
+.cell[data-art] .art { height: var(--art); background: var(--hue-field); }
+.cell[data-art] .art path { stroke-width: 27; }
+
 /* SPLIT — heading in the left half, content in the right half. */
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .split__l {

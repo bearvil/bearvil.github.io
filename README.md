@@ -74,6 +74,7 @@ To add one, follow [docs/guides/adding-a-privacy-policy.md](docs/guides/adding-a
 │   ├── page.js            # Entrances, curved lines, the sun on the page frame
 │   ├── home.js, work.js   # Page modules for Home and Projects
 │   ├── demos.js           # Interactive project previews
+│   ├── art.js             # The cropped logo line behind devices and cards
 │   ├── styles-ready.js    # Waits for the stylesheets (Safari)
 │   ├── bear/              # The 3D bear: line, mesh, shaders, hero, footer
 │   ├── bear-line.svg      # Flat bear: header logo and fallback

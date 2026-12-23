@@ -10,9 +10,11 @@
      [data-rise]           block that rises as one piece
      [data-seen]           gets .in when it scrolls into view (list animations)
      [data-lit]            glass that catches light under the pointer
+     [data-art="calm"]     the cropped logo line behind the content (art.js)
      <svg data-globe>      curved meridians and parallels; "south" flips them
      .rails > .rails__sun  the page frame and its sun
    ========================================================================= */
+import { addArt } from './art.js';
 import { startFooterBear } from './bear/footer.js';
 import { stylesReady } from './styles-ready.js';
 
@@ -141,6 +143,7 @@ function keepAnchor() {
 }
 
 if (root.classList.contains('i18n-pending')) keepAnchor();
+$$('[data-art]:not([data-demo])').forEach(el => addArt(el, el.dataset.art));
 await stylesReady;
 initEntrances();
 initSun();

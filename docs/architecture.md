@@ -26,6 +26,7 @@ assets/
   page.js             # Entrances, curved grid, sun on the frame, footer bear (module)
   home.js  work.js    # Page modules for Home and Projects
   demos.js            # Interactive project demos
+  art.js              # The cropped logo line behind devices and cards
   styles-ready.js     # Promise: the stylesheets are applied
   bear/               # The 3D bear: line, mesh, shaders, hero, footer
   bear-line.svg       # Flat bear: logo in the header and the fallback picture

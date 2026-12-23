@@ -89,7 +89,7 @@ Reuse these rather than declaring rules per page:
 | `.row` | ui.css | Wrapping row of buttons or labels. |
 | `.head` + `--mid` | patterns.css | Section heading, with a button or a short text on the right. |
 | `.page-top`, `.intro` | patterns.css | Page title over the curved grid; intro text. |
-| `.cells` + `--4` / `--2`, `.cell`, `.lit` | patterns.css | Columns on the frame grid; `.lit` makes them separate glass cards. |
+| `.cells` + `--4` / `--2`, `.cell`, `.lit` | patterns.css | Columns on the frame grid; `.lit` makes them separate glass cards, and a `.hue-*` class with `data-art` puts the logo line on top of a card. |
 | `.split` + `__l` / `__r` | patterns.css | Heading in the left half, content in the right. |
 | `.who`, `.glow` | patterns.css | App icon with name; soft light behind glass. |
 | `.hue-frend/-touchy/-dicty/-btt` | tokens.css | Project colors for everything inside. |

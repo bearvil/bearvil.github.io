@@ -2,14 +2,14 @@
    demos.js — small interactive previews of the projects, on Home and Projects.
 
      <div class="stage hue-frend" data-demo="frend">…</div>
-     <div class="panel__art" data-demo="frend" data-art>…</div>   ← adds the art
+     <div class="panel__art" data-demo="frend" data-art>…</div>   ← adds the art (art.js)
 
    What is inside the element (the app icon) shows without JavaScript. Each
    demo is drawn again after a language change. Sample content only: nothing
    typed or tapped here is stored or sent.
    Styles: assets/css/demos.css.
    ========================================================================= */
-import { bearPath } from './bear/line.js';
+import { addArt } from './art.js';
 import { calmMotion } from './bear/gl.js';
 
 const $ = (sel, el) => el.querySelector(sel);
@@ -181,24 +181,12 @@ function btt(el) {
   draw();
 }
 
-/* ---- Art behind the devices: the bear line, cropped very close, and a sun - */
-const ART = {
-  frend:  { crop: '160 180 250 270', sun: [372, 420, 74] },
-  touchy: { crop: '350 330 230 240', sun: [430, 470, 62] },
-  dicty:  { crop: '190 330 200 220', sun: [232, 500, 66] },
-  btt:    { crop: '400 190 190 220', sun: [430, 372, 66] },
-};
-function addArt(el) {
-  const { crop, sun: [x, y, r] } = ART[el.dataset.demo];
-  el.insertAdjacentHTML('afterbegin', `<svg class="art" viewBox="${crop}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="${x}" cy="${y}" r="${r}"/><path d="${bearPath}"/></svg>`);
-}
-
 const DEMOS = { frend, touchy, dicty, btt };
 
 export function initDemos() {
   const draw = () => $$('[data-demo]', document).forEach(el => {
     DEMOS[el.dataset.demo](el);
-    if ('art' in el.dataset) addArt(el);
+    if ('art' in el.dataset) addArt(el, el.dataset.demo);
   });
   draw();
   document.addEventListener('bearvil:translated', draw);

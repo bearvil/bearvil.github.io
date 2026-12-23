@@ -21,7 +21,7 @@ and the rest of the page follows from that picture:
 - **Glass.** The few cards that matter (the comparison, the email address, the
   principles) are translucent with a lit edge. Everything else sits on the page.
 - **One hue per project.** Each project keeps its own field color everywhere it
-  appears (`.hue-*`).
+  appears (`.hue-*`). The four principles on About borrow the same four hues.
 
 Two themes: **light** is the beach by day (pale paper, deep teal ink); **dark** is
 the same sea at night, close to black. How the active theme is picked and how to

@@ -112,6 +112,7 @@ One module for every main page. It works through markup hooks:
 | `data-rise` | The block rises as one piece. |
 | `data-seen` | Gets the class `.in` when it scrolls into view, for list animations in CSS. |
 | `data-lit` | Glass catches light under the pointer (`--mx`, `--my`). |
+| `data-art="calm"` | Adds the cropped logo line and a sun, in the colors of the element's `.hue-*` class. The crops are listed in `assets/art.js`. |
 | `<svg class="globe" data-globe>` | Draws the curved grid; `data-globe="south"` turns it upside down. |
 | `.rails__sun` | The sun on the frame follows the scroll. |
 
@@ -147,7 +148,8 @@ Small interactive previews on Home and Projects:
 | `dicty` | Follow linked words through a small dictionary. |
 | `btt` | Rename a bookmark and watch the tab title change. |
 
-`data-art` adds the cropped logo line and the sun behind the device. The app icon
+`data-art` adds the cropped logo line and the sun behind the device
+(`assets/art.js`). The app icon
 inside is what shows without JavaScript. Demos hold sample content only: nothing typed
 or tapped is stored or sent. Their texts use `demo.*` keys and are drawn again after a
 language change. Start them with `initDemos()` from the page's module.
