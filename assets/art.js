@@ -1,5 +1,5 @@
 /* =========================================================================
-   art.js — the logo line cropped very close, with a sun behind it. It fills the
+   art.js — the bear line cropped very close, with a sun behind it. It fills the
    element it is added to and takes its colors from the nearest .hue-* class.
 
    Project panels get it from demos.js; page.js adds it to any other element:

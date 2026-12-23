@@ -49,7 +49,7 @@ const THEME_ICONS =
   icon(24, '<path d="M20.5 14.200A8.5 8.5 0 0 1 9.8 3.500a8.5 8.5 0 1 0 10.7 10.700Z"/>', 'i-moon') +
   icon(24, '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.200M12 19.300v2.200M2.5 12h2.200M19.3 12h2.200M5.3 5.300l1.6 1.600M17.1 17.100l1.6 1.600M5.3 18.700l1.6-1.600M17.1 6.900l1.6-1.6"/>', 'i-sun');
 
-const BRAND = '<a class="brand" href="/"><img src="/assets/bear-line.svg" alt="" width="40" height="34">Bearvil</a>';
+const BRAND = '<a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="40" height="37">Bearvil</a>';
 
 /* ------------------------------------------------------------------ *
  *  Shared helpers

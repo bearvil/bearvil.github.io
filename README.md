@@ -74,18 +74,21 @@ To add one, follow [docs/guides/adding-a-privacy-policy.md](docs/guides/adding-a
 │   ├── page.js            # Entrances, curved lines, the sun on the page frame
 │   ├── home.js, work.js   # Page modules for Home and Projects
 │   ├── demos.js           # Interactive project previews
-│   ├── art.js             # The cropped logo line behind devices and cards
+│   ├── art.js             # The cropped bear line behind devices and cards
 │   ├── styles-ready.js    # Waits for the stylesheets (Safari)
 │   ├── bear/              # The 3D bear: line, mesh, shaders, hero, footer
-│   ├── bear-line.svg      # Flat bear: header logo and fallback
+│   ├── bear-line.svg      # Flat bear: fallback for the 3D bear
+│   ├── logo.svg           # The logo mark, used in the header
 │   ├── i18n/              # boot.js, i18n.js and the hr, de, es, it, zh, ja dictionaries
 │   ├── apps/              # Project icons, 256×256 PNG
 │   ├── css/               # tokens, base, components, ui, patterns, demos and per-page styles
 │   ├── og-image.png       # Social preview image, 1200×630
-│   ├── favicon.png        # Favicon, 256×256
+│   ├── favicon.svg/.png   # Favicon (vector, and 256×256 PNG)
+│   ├── apple-touch-icon.png  # Home screen icon, 180×180
 │   └── Bearvil-logo*.png  # Logo assets
 ├── privacy-policies/      # One standalone HTML page per project, plus its icon
 ├── docs/                  # Detailed documentation
+├── favicon.ico            # Favicon for browsers that ask for /favicon.ico
 └── serve.py               # Dev-only local preview (not part of the deployed site)
 ```
 

@@ -1,7 +1,7 @@
 /* =========================================================================
-   bear/line.js — the one-line bear from the logo, as traced points.
+   bear/line.js — the one-line bear, as traced points.
    The 3D bear (gl.js), the art behind the project demos (demos.js) and the
-   static mark (/assets/bear-line.svg) all come from this line.
+   still picture (/assets/bear-line.svg) all come from this line.
    ========================================================================= */
 
 /* x, y in the 1:1 pixel space of the logo artwork, from the belly to the front leg */

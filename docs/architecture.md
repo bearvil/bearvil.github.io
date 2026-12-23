@@ -26,10 +26,11 @@ assets/
   page.js             # Entrances, curved grid, sun on the frame, footer bear (module)
   home.js  work.js    # Page modules for Home and Projects
   demos.js            # Interactive project demos
-  art.js              # The cropped logo line behind devices and cards
+  art.js              # The cropped bear line behind devices and cards
   styles-ready.js     # Promise: the stylesheets are applied
   bear/               # The 3D bear: line, mesh, shaders, hero, footer
-  bear-line.svg       # Flat bear: logo in the header and the fallback picture
+  bear-line.svg       # Flat bear: the fallback picture for the 3D bear
+  logo.svg            # The logo mark: header (works on light and dark)
   i18n/
     boot.js           # Picks the language, sets <html lang> (sync, after theme.js)
     i18n.js           # Applies translations, <lang-switch> (defer, after components.js)
@@ -37,10 +38,12 @@ assets/
   css/                # tokens, base, components, ui, patterns, demos, page styles
   apps/               # Project icons (256×256 PNG)
   og-image.png        # Social preview image (1200×630)
-  favicon.png         # Favicon (256×256 PNG)
+  favicon.svg         # Favicon (vector); favicon.png is the 256×256 fallback
+  apple-touch-icon.png  # Home screen icon (180×180)
   Bearvil-logo*.png   # Logo assets
 privacy-policies/     # Standalone policy pages (see the exception below)
 docs/                 # This documentation
+favicon.ico           # Favicon for browsers that ask for /favicon.ico
 serve.py              # Dev-only local preview server (not deployed)
 ```
 
