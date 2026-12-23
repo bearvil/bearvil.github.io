@@ -19,7 +19,7 @@ Light and dark theme · Seven languages · No tracking
 
 ## What's here
 
-- **Home, Projects, About and Contact** pages sharing one navigation, footer, theme and language menu.
+- **Home, Projects, About and Contact** pages sharing one header, footer, theme and language menu.
 - **Standalone privacy policy pages** for each published project.
 - **A token-driven design system** with a living style guide at [`/styleguide`](https://bearvil.github.io/styleguide) (internal, `noindex`, not linked from the navigation).
 - **Plain HTML, CSS and JavaScript.** No framework, no bundler, no dependencies beyond Google Fonts.
@@ -28,22 +28,23 @@ Light and dark theme · Seven languages · No tracking
 
 - **Light and dark theme.** Follows the system setting by default; the navigation toggle stores an explicit choice. The theme is set before the first paint, so there is no flash. See [theming](docs/theming.md).
 - **Seven languages.** English, Croatian, German, Spanish, Italian, Chinese and Japanese, picked from the browser languages or the navigation menu and translated client-side with no English flash. Only English is indexed by search engines. See [i18n](docs/i18n.md).
-- **Token-driven design.** A "Caribbean / beach" palette (turquoise and pastel orange on warm sand, or on deep night teal in dark) and Inter type. Every colour and scale is a CSS custom property in `assets/css/tokens.css`.
-- **Projects page.** All Bearvil software, not only apps: a project index on top, then showcases grouped by type (mobile apps: Frend AI, Touchy Fingies, Dicty; browser extensions: Bookmark-Tab Title), each with type and store-status badges, its icon, "privacy at a glance" facts and a privacy policy link. Home shows the same projects as tiles.
+- **One idea.** The bear from the logo stands in the sea in front of the sun, drawn live in WebGL without a library. Thin lines run down and across every page like the lines on a globe.
+- **Token-driven design.** A "Caribbean / beach" palette (turquoise sea and an orange sun on pale paper, or on a near-black night sea in dark) and Nunito type. Every colour and scale is a CSS custom property in `assets/css/tokens.css`; the 3D bear reads its colours from there too.
+- **Projects you can try.** Small interactive previews of Frend AI, Touchy Fingies, Dicty and Bookmark-Tab Title on Home and on the Projects page, with store status, privacy facts and a privacy policy link for each.
 - **Click-to-copy email** that falls back to a regular `mailto:` link when the Clipboard API is unavailable.
 - **Social previews.** Open Graph and `summary_large_image` Twitter cards with a shared 1200×630 image on the public pages.
-- **Accessibility.** Keyboard-friendly navigation with visible focus styles and ARIA attributes; separate text and fill tokens keep contrast in both themes; `prefers-reduced-motion` stops the wave motion and card lift; content is visible without JavaScript.
-- **Performance.** Non-blocking font loading, a tiny synchronous theme script, a CSS-only animated background and explicit image dimensions.
+- **Accessibility.** Keyboard-friendly navigation with visible focus styles and ARIA attributes; separate text and fill tokens keep contrast in both themes; `prefers-reduced-motion` turns the entrances off and the bear into a still picture; content is visible without JavaScript or WebGL.
+- **Performance.** Non-blocking font loading, a tiny synchronous theme script, explicit image dimensions, and a scene that draws only while visible and lowers its own resolution on slow devices.
 - **Security.** A Content-Security-Policy meta tag (Google Fonts is the only external origin; `script-src 'self'`, no inline scripts), a strict referrer policy and no third-party scripts.
 
 ## Pages
 
 | URL | File | Notes |
 |---|---|---|
-| [`/`](https://bearvil.github.io/) | `index.html` | Home: wave hero, project tiles, principles |
-| [`/work`](https://bearvil.github.io/work) | `work.html` | Projects: index and showcases by type |
-| [`/about`](https://bearvil.github.io/about) | `about.html` | Studio story, values, FAQ |
-| [`/contact`](https://bearvil.github.io/contact) | `contact.html` | Click-to-copy email, privacy policy links |
+| [`/`](https://bearvil.github.io/) | `index.html` | Home: the bear in the sea, projects to try, what each app sends |
+| [`/work`](https://bearvil.github.io/work) | `work.html` | Projects: an index and one panel per project |
+| [`/about`](https://bearvil.github.io/about) | `about.html` | Studio story, principles, FAQ |
+| [`/contact`](https://bearvil.github.io/contact) | `contact.html` | Click-to-copy email |
 | `/styleguide` | `styleguide.html` | Internal, `noindex`, not linked from the navigation or footer |
 | any missing path | `404.html` | Custom 404 page |
 
@@ -60,7 +61,7 @@ Each policy is a standalone page with its own branding, published under `/privac
 | Dicty | [bearvil.github.io/privacy-policies/dicty-pp](https://bearvil.github.io/privacy-policies/dicty-pp) |
 | Bookmark-Tab Title ([Chrome Web Store](https://chromewebstore.google.com/detail/bookmark-tab-title/foeboopceefdfpdllkoaknoemkfjecpa), [source](https://github.com/bearvil/bookmark-tab-title)) | [bearvil.github.io/privacy-policies/bookmark-tab-title-pp](https://bearvil.github.io/privacy-policies/bookmark-tab-title-pp) |
 
-To add one, follow [docs/guides/adding-a-privacy-policy.md](docs/guides/adding-a-privacy-policy.md): create `privacy-policies/<name>-pp.html` and add it to `PRIVACY_LINKS` in `assets/components.js`, so the navigation dropdown updates on every page.
+To add one, follow [docs/guides/adding-a-privacy-policy.md](docs/guides/adding-a-privacy-policy.md): create `privacy-policies/<name>-pp.html` and add the project to `PROJECTS` in `assets/components.js`, so the header and the footer update on every page.
 
 ## Structure
 
@@ -69,10 +70,16 @@ To add one, follow [docs/guides/adding-a-privacy-policy.md](docs/guides/adding-a
 ├── index.html, work.html, about.html, contact.html, 404.html, styleguide.html
 ├── assets/
 │   ├── theme.js           # Sets the light/dark theme before first paint (sync, in <head>)
-│   ├── components.js      # Shared Web Components (navigation, backgrounds, footer, behaviours)
+│   ├── components.js      # Shared Web Components (header, email card, footer) and theme helpers
+│   ├── page.js            # Entrances, curved lines, the sun on the page frame
+│   ├── home.js, work.js   # Page modules for Home and Projects
+│   ├── demos.js           # Interactive project previews
+│   ├── styles-ready.js    # Waits for the stylesheets (Safari)
+│   ├── bear/              # The 3D bear: line, mesh, shaders, hero, footer
+│   ├── bear-line.svg      # Flat bear: header logo and fallback
 │   ├── i18n/              # boot.js, i18n.js and the hr, de, es, it, zh, ja dictionaries
 │   ├── apps/              # Project icons, 256×256 PNG
-│   ├── css/               # tokens, base, components, ui, patterns and per-page styles
+│   ├── css/               # tokens, base, components, ui, patterns, demos and per-page styles
 │   ├── og-image.png       # Social preview image, 1200×630
 │   ├── favicon.png        # Favicon, 256×256
 │   └── Bearvil-logo*.png  # Logo assets
@@ -85,37 +92,37 @@ English is the HTML itself; the dictionaries in `assets/i18n/` translate it clie
 
 ## Shared components
 
-All main pages (Home, Projects, About, Contact, 404, style guide) share the theme, language, navigation, background, footer and behaviours through `assets/theme.js`, `assets/i18n/` and `assets/components.js`: vanilla [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components), no build step. Privacy policy pages are intentionally standalone and use none of them.
+All main pages (Home, Projects, About, Contact, 404, style guide) share the theme, language, header, footer and behaviours through `assets/theme.js`, `assets/i18n/`, `assets/components.js` and `assets/page.js`: vanilla [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components), no build step. Privacy policy pages are intentionally standalone and use none of them.
 
 ```html
 <script src="/assets/theme.js"></script>                 <!-- sync, before the stylesheets -->
 <script src="/assets/i18n/boot.js"></script>             <!-- sync, right after theme.js -->
-<link rel="stylesheet" href="/assets/css/tokens.css" />  <!-- then base, components, ui, [patterns], [page] -->
+<link rel="stylesheet" href="/assets/css/tokens.css" />  <!-- then base, components, ui, patterns, [demos], [page] -->
 <script src="/assets/components.js" defer></script>
 <script src="/assets/i18n/i18n.js" defer></script>       <!-- after components.js -->
+<script src="/assets/page.js" type="module"></script>
 ```
 
 | Usage | What it does |
 |---|---|
-| `<top-nav>` | Fixed top bar: logo, inline links, a Privacy Policies dropdown, the language menu, a theme toggle, and a hamburger that opens a fullscreen menu on small screens. Links are defined once in `NAV_LINKS` / `PRIVACY_LINKS` in `components.js`. |
-| `<main-background>` | Flat, subtle background wash on every page except Home. |
-| `<home-background>` | Animated wave sky behind the Home hero only. Token-coloured, so it follows the theme; frozen on `prefers-reduced-motion`. |
-| `<site-footer>` | Slim frosted footer: brand lockup, navigation and privacy links, email, copyright. |
-| `<a data-copy-email href="mailto:…">` | Click copies the address and shows feedback; falls back to `mailto:`. |
-| `data-font-reveal` | Content fades in once the display font has loaded. Pair with a `<noscript>` fallback. |
+| `<top-nav>` | Skip link and fixed header: logo, links, a Privacy policies dropdown, the language menu, a theme toggle, and a fullscreen menu on small screens. Links are defined once in `NAV_LINKS` and `PROJECTS` in `components.js`. |
+| `<mail-card>` | The email address on a glass card; a click copies it, with `mailto:` as the fallback. |
+| `<site-footer>` | Contact, links and the bear at the bottom of every page; `compact` leaves the contact part out. |
+| `data-split`, `data-rise`, `data-seen`, `data-lit`, `data-globe` | Hooks read by `page.js`: entrances, light on glass, curved lines. |
+| `data-demo="frend"` | An interactive project preview (`demos.js`). |
 
-All colours and scales are tokens in `tokens.css` (with a dark-theme block); no raw colours live anywhere else. Two page layouts live in `base.css`: `.content` (a centred single hero, used by Contact and 404) and `.page-sections` (stacked sections, used by Home, Projects and About).
+All colours and scales are tokens in `tokens.css` (with a dark-theme block); no raw colours live anywhere else. Every page shares one frame (`.wrap`, `.rails`, `.line` in `base.css`), so lines meet from the header to the footer.
 
 ## Documentation
 
 This README is the overview. The "how it works / how to do X" documentation lives in [`docs/`](docs/README.md):
 
 - [Architecture](docs/architecture.md): structure, GitHub Pages, page composition, routing, SEO, security.
-- [Design system](docs/design-system.md): palette (light and dark), type and other scales, accessibility. Live: [`/styleguide`](https://bearvil.github.io/styleguide).
+- [Design system](docs/design-system.md): the idea, palette (light and dark), scales, accessibility. Live: [`/styleguide`](https://bearvil.github.io/styleguide).
 - [Theming](docs/theming.md): how the light/dark theme works and how to add a theme-aware token.
 - [Languages (i18n)](docs/i18n.md): the language selector, translating new text, adding a language.
-- [Shared components](docs/components.md): navigation, backgrounds, footer, theme helpers, behaviours.
-- [Styling](docs/styling.md): where styles live, the cascade, layouts, utility, primitive and pattern classes.
+- [Shared components](docs/components.md): header, email card, footer, page behaviour, demos, the bear.
+- [Styling](docs/styling.md): where styles live, the cascade, the page frame, shared classes.
 - Guides: [adding a page](docs/guides/adding-a-page.md) · [adding a privacy policy](docs/guides/adding-a-privacy-policy.md)
 
 ## Local preview

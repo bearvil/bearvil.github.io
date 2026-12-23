@@ -9,33 +9,31 @@ when selected from the menu.
 
 1. **Create the file** at `privacy-policies/<app-name>-pp.html`. It owns everything
    it needs: its own `<head>`, its own styles (inline or its own stylesheet under
-   `privacy-policies/`), and its own markup. Do **not** add `<top-nav>`,
-   `<main-background>`, or link the site's `assets/css/*` files.
+   `privacy-policies/`), and its own markup. Do **not** add `<top-nav>`
+   or link the site's `assets/css/*` files.
 
-2. **Register it in the menu** by adding an entry to `PRIVACY_LINKS` in
+2. **Register the project** by adding an entry to `PROJECTS` in
    [`assets/components.js`](../../assets/components.js):
 
    ```js
-   const PRIVACY_LINKS = [
-     { href: '/privacy-policies/touchy-fingies-pp', label: 'Touchy Fingies' },
-     { href: '/privacy-policies/<app-name>-pp',     label: '<App Name>' },
+   const PROJECTS = [
+     { name: 'Touchy Fingies', href: '/work#touchy-fingies', policy: '/privacy-policies/touchy-fingies-pp' },
+     { name: '<App Name>',     href: '/work#<app-name>',     policy: '/privacy-policies/<app-name>-pp' },
    ];
    ```
 
-   The Privacy Policies submenu updates on every page automatically. These links
-   open in a new tab.
+   The privacy menu and both footer lists (projects and policies) update on every
+   page. Policy links open in a new tab.
 
-3. **Link it from the pages that list policies by hand.** These links are plain
-   HTML, not generated from `PRIVACY_LINKS`, so add the new app to each:
-   - `contact.html` — the `.contact-links` row under the email;
-   - `about.html` — the "Where can I find your privacy policies?" FAQ answer
+3. **Add it where projects are written by hand:**
+   - `about.html`: the "Where can I find your privacy policies?" answer
      (`data-i18n="about.a6"`). Its links live inside the translated HTML, so also
-     update `about.a6` in all six dictionaries in `assets/i18n/` (see
-     [i18n.md](../i18n.md));
-   - `work.html` and the Home tiles in `index.html` — only if the project gets a
-     showcase/tile there (with its icon in `assets/apps/`). On `work.html` the
-     showcase goes into the group for its type (or a new `.project-group`), and
-     gets a card in the `.project-index` at the top.
+     update `about.a6` in all six dictionaries (see [i18n.md](../i18n.md));
+   - `work.html`: a cell in the index and a `.panel` with an anchor that matches
+     `href` above, the privacy facts and the policy link;
+   - `index.html`: a project in the list and a cell in "What each app sends over the
+     network", if it should appear on Home;
+   - `assets/apps/`: its icon, 256×256 PNG; `tokens.css`: a `.hue-<name>` line.
 
 4. **Test locally** with `python3 serve.py`, then open
    `http://localhost:8000/privacy-policies/<app-name>-pp` (the dev server resolves

@@ -1,155 +1,107 @@
 /* =========================================================================
-   base.css — foundation shared by all main site pages
-   (index.html, contact.html, 404.html, styleguide.html).
-   Consumes design tokens from tokens.css.
-   Link order in <head>: tokens.css → base.css → components.css → <page>.css
+   base.css — foundation shared by all main site pages: reset, type, the page
+   frame, the globe lines, entrances. Consumes design tokens from tokens.css.
+   Link order: tokens → base → components → ui → patterns → [demos] → [page]
    Privacy-policy pages are standalone and do NOT use this file.
    ========================================================================= */
 
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-html {
-  font-size: 100%;
-  -webkit-text-size-adjust: 100%;
-}
-
-html, body {
-  width: 100%;
-  min-height: 100%;
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-normal);
-  line-height: var(--leading-normal);
-  color: var(--color-text);
-  background: var(--color-bg);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Main-site pages are a sticky-footer flex column: content fills the space
-   between the fixed <top-nav> and the footer, and the page scrolls when the
-   content is taller than the viewport. padding-top clears the fixed nav;
-   box-sizing:border-box keeps it inside min-height so there's no overflow. */
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-padding-top: var(--topnav-h); -webkit-text-size-adjust: 100%; }
 body {
-  display: flex; flex-direction: column;
-  min-height: 100vh; min-height: 100dvh;
-  padding-top: calc(var(--topnav-h) + var(--space-6));
+  font: var(--font-weight-normal) var(--text-base) / 1.6 var(--font-sans); color: var(--color-text);
+  background: var(--color-bg); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img, svg, canvas { display: block; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+#content { position: relative; }
+#content:focus { outline: 0; }
+
+/* THE FRAME — one grid for the whole site. .wrap is the content column; .rails
+   draws its two outer lines down the page and carries the small sun that
+   follows the scroll (page.js). Everything that draws a vertical line lines up
+   with it, so keep widths on --frame and never add borders that take space. */
+.wrap { width: var(--frame); margin-inline: var(--frame-edge, auto) auto; position: relative; }
+h1, h2, h3 { font-weight: var(--font-weight-heading); letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: var(--text-h1); letter-spacing: -0.038em; line-height: 1.01; }
+h2 { font-size: var(--text-h2); letter-spacing: -0.032em; }
+h1 > span:not(.w), h2 > span:not(.w) { color: var(--color-text-accent); }
+h3 { font-size: var(--text-xl); }
+p { text-wrap: pretty; }
+.app-icon { border-radius: var(--radius-icon); flex: none; }
+
+.rails {
+  position: absolute; inset: 0; width: var(--frame);
+  margin-inline: var(--frame-edge, auto) auto; border-inline: 1px solid var(--color-line);
+  pointer-events: none; z-index: var(--z-frame);
+}
+.rails__sun {
+  position: sticky; display: block;
+  top: calc(var(--topnav-h) + var(--sun, 0) * (100vh - var(--topnav-h) - 40px));
+  width: 11px; height: 11px; margin-left: calc(100% - 5px); border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  opacity: var(--sun-on, 0); transition: opacity 0.3s;
 }
 
-h1, h2, h3, h4 {
-  text-wrap: balance;   /* even line lengths in every language */
-  font-family: var(--font-heading);
-  font-weight: var(--font-weight-extra);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
+/* .line starts a section on a parallel that runs across the full window. */
+.line { border-top: 1px solid var(--color-line); }
+section.line, .jump.line { border-top-color: transparent; }
+section.line::before, .jump::before {
+  content: ""; position: absolute; top: -1px; left: 50%; width: 100vw; translate: -50% 0;
+  height: 1px; background: var(--color-line); pointer-events: none;
 }
 
-p { line-height: var(--leading-normal); }
-
-a {
-  color: var(--color-link);
-  text-decoration: none;
-  transition: color var(--transition-base);
+/* .globe is the curved grid on page tops and in the footer, drawn by page.js. */
+.globe {
+  position: absolute; inset: 0; width: 100%; height: 100%; fill: none;
+  stroke: var(--color-line); stroke-width: 1; pointer-events: none;
 }
-a:hover { color: var(--color-link-hover); }
+.globe path { vector-effect: non-scaling-stroke; }
 
-/* Visible keyboard focus */
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
+/* ENTRANCES — each block shows once. theme.js adds html.anim only when motion is
+   welcome, so without JS or with reduced motion everything is simply visible.
+   [data-split] headings rise word by word, [data-rise] blocks as one piece. */
+.anim [data-split]:not(.is-split) { opacity: 0; }
+.w { display: inline-block; overflow: clip; overflow-clip-margin: 0.18em; vertical-align: top; }
+.w > span { display: inline-block; }
+.anim [data-split] .w > span {
+  transform: translateY(1.25em); opacity: 0;
+  transition: transform 1.1s var(--ease-out-expo), opacity 0.5s;
+  transition-delay: calc(var(--n) * 45ms);
 }
-
-/* CONTENT — in-flow centered content layer; grows to fill the space above
-   the footer. Each page controls its own reveal: the landing page reveals
-   via JS (data-font-reveal), other pages use the fadeInUp animation below. */
-.content {
-  flex: 1 0 auto; z-index: var(--z-content);
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  text-align: center; padding: var(--space-6);
+/* Chinese and Japanese headings are not split into words (page.js). */
+.anim [data-split].is-whole { opacity: 0; transform: translateY(26px); transition: opacity 0.6s, transform 1.1s var(--ease-out-expo); }
+.anim [data-split].is-whole.in { opacity: 1; transform: none; }
+.anim [data-split].in .w > span { transform: none; opacity: 1; }
+.anim [data-rise] {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity 0.8s 0.35s, transform 1.2s var(--ease-out-expo) 0.35s;
 }
+.anim [data-rise] ~ [data-rise] { transition-delay: 0.47s; }
+.anim [data-rise].in { opacity: 1; transform: none; }
 
-@keyframes fadeInUp {
-  0%   { opacity: 0; transform: translateY(16px); filter: blur(12px); }
-  60%  { filter: blur(2px); }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
-}
-
-/* PAGE SECTIONS — left-aligned, full-width column of sections; the
-   counterpart to .content for pages that scroll through several sections
-   instead of one centered hero (e.g. Work, About). Fills the space between
-   the fixed nav and the footer. Starts hidden for the font-gated reveal:
-   pair with data-font-reveal (fades in once Inter loads) and a page
-   <noscript> fallback that restores opacity for no-JS visitors. */
-.page-sections {
-  flex: 1 0 auto; z-index: var(--z-content);
-  width: 100%; max-width: var(--content-max); margin-inline: auto;
-  padding: var(--space-6) var(--space-5) var(--space-8);
-  display: flex; flex-direction: column; gap: var(--space-8);
-  opacity: 0;
+@media (max-width: 899px) {
+  .rails__sun { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-sections { opacity: 1 !important; animation: none !important; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
 }
 
-/* STACK — a vertical flex column with a consistent gap. Used inside a
-   .page-sections section to space a header from its body (checklist, grid,
-   list, …) without one-off margins. */
-.stack { display: flex; flex-direction: column; gap: var(--space-5); }
+/* THEME SWITCH — components.js adds this while swapping data-theme, so every
+   surface changes color at once instead of fading at different speeds. */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
 
-/* BTN-ROW — a horizontal group of buttons (e.g. a primary + secondary CTA),
-   wraps on narrow screens instead of overflowing. */
-.btn-row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
-
-/* GRADIENT TEXT — shared wordmark / heading treatment.
-   Uses --gradient-brand, which each theme tunes for contrast. */
-.gradient-text {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* SUN TEXT — warm accent variant for short emphasis (use sparingly). */
-.sun-text {
-  background: var(--gradient-sun);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* COPIED TOAST — shown by the data-copy-email behavior.
-   Pages position their own .copied-toast; this is the shared show state. */
-.copied-toast {
-  opacity: 0;
-  transition: opacity var(--transition-base);
-  pointer-events: none;
-}
-.copied-toast.show { opacity: 1; }
-
-/* I18N — boot.js sets html.i18n-pending while a non-English dictionary loads,
-   so visitors never see the English text flash before the translation. */
+/* I18N — boot.js sets html.i18n-pending while a dictionary loads, so visitors
+   never see English flash before the translation. Japanese has no spaces: break
+   at phrase boundaries (Chromium) instead of mid-word, and keep long phrases
+   in a smaller title. Chinese headings break at punctuation. */
 .i18n-pending body { visibility: hidden; }
-
-/* CJK — no true italics in these scripts; accent <em> phrases keep their
-   color but stay upright. (html prefix outranks the component em rules.) */
-html:lang(zh) em, html:lang(ja) em { font-style: normal; }
-/* Japanese has no spaces: break headings and copy at phrase boundaries
-   (Chromium) instead of mid-word. */
-html:lang(ja) { word-break: auto-phrase; }
-
-/* THEME SWITCH — components.js adds this for one frame while swapping
-   data-theme, so every surface changes color at once instead of fading
-   at different speeds. */
-.theme-switching *, .theme-switching *::before, .theme-switching *::after {
-  transition: none !important;
-}
-
-/* SCREEN-READER ONLY */
-.sr-only {
-  position: absolute; width: 1px; height: 1px;
-  padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
+:root:lang(ja) { word-break: auto-phrase; }
+:root:lang(ja) h1 { font-size: calc(var(--text-h1) * 0.74); line-height: 1.16; }
+:root:lang(zh) :is(h1, h2, h3) { word-break: keep-all; }

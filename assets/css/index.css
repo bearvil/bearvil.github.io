@@ -1,49 +1,171 @@
 /* =========================================================================
-   index.css — landing page. The hero fills the first screen above the
-   <home-background> waves; the sections below (app tiles, principles, CTA
-   band) are shared patterns from patterns.css. This file only holds what is
-   unique to the Home hero.
-   Consumes tokens from tokens.css.
+   index.css — Home: hero, project list with live demos, the comparison.
    ========================================================================= */
 
-/* The hero sits flush under the nav, so drop the default top padding. */
-.home { padding-top: 0; gap: var(--space-8); }
-
-/* HERO — one viewport tall (minus the nav), content centered in the upper
-   part so the wave band at the bottom of <home-background> stays clear. */
+/* HERO — sky, sun, sea and the bear are drawn by assets/bear/hero.js on the
+   canvas. .hero__still is the flat bear shown without WebGL or JavaScript. */
 .hero {
-  min-height: calc(100svh - var(--topnav-h) - var(--space-6));
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: var(--space-4);
-  padding-bottom: 16vh;
-  text-align: center;
+  position: relative; z-index: var(--z-top); min-height: max(100svh, 660px);
+  background: var(--hero-still);
+}
+.hero__scene {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4;
+}
+.hero__still {
+  position: absolute; right: 9%; bottom: 32%; width: 29vw; height: auto;
+}
+.no-gl .hero::after {
+  content: ""; box-sizing: border-box; position: absolute; bottom: 0; inset-inline: 0;
+  width: var(--frame); margin-inline: var(--frame-edge, auto) auto; height: 9%;
+  border-inline: 1px solid var(--color-line);
+}
+.js .hero__still, .no-gl .hero__scene { display: none; }
+.no-gl .hero__still { display: block; }
+.hero .wrap { z-index: 5; padding-inline: var(--gutter); }
+.hero__text { width: min(40rem, 54%); padding-top: clamp(7rem, 18svh, 12.5rem); }
+.hero__text p {
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.5; margin: 1.5rem 0 2.1rem;
+  max-width: 33rem; color: var(--hero-text);
+}
+.hero + .wrap .head { padding-top: clamp(3rem, 6vw, 5.5rem); }
+
+/* WORK — the list on the left follows the scroll, its dots sit on the line. */
+.work { display: grid; grid-template-columns: 1fr 3fr; }
+
+.work__side nav {
+  position: sticky; top: calc(var(--topnav-h) + clamp(2rem, 9vh, 6rem));
+  padding: 2.5rem 1.25rem 3rem 0;
+}
+.spy {
+  list-style: none; padding: 0; display: grid; gap: 0.6rem; position: relative;
+}
+.spy::before {
+  content: ""; position: absolute; left: -1px; top: 1.75rem; width: 2px;
+  height: calc((100% - 3.5rem) * var(--done, 0)); background: var(--color-primary);
+  transition: height 0.5s var(--ease-out-expo);
+}
+.spy a {
+  position: relative; margin-left: 1.5rem; display: flex; align-items: center; gap: 0.85rem;
+  min-height: 56px; padding: 0 1rem; border-radius: 16px; font-weight: var(--font-weight-semibold);
+  text-decoration: none; color: var(--color-text-muted);
+  transition: background-color 0.3s, color 0.3s;
+}
+.spy img { filter: saturate(0.35) opacity(0.75); transition: filter 0.3s; }
+.spy a::before {
+  content: ""; position: absolute; left: calc(-1.5rem - 6px); width: 11px; height: 11px;
+  border-radius: 50%; background: var(--color-bg);
+  box-shadow: inset 0 0 0 2px var(--color-text-muted);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.spy a:hover { color: var(--color-text); background: var(--color-hover); }
+.spy a[aria-current] {
+  color: var(--color-text); background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 var(--glass-shine);
+}
+.spy a[aria-current] img { filter: none; }
+.spy a.past::before { background: var(--color-primary); box-shadow: none; }
+.spy a[aria-current]::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+.work__item + .work__item { border-top: 1px solid var(--color-line); }
+.work__say { padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) clamp(1.75rem, 3vw, 2.5rem); }
+.work__say h3 {
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem); line-height: 1.24; max-width: 25em;
+  margin: 1.1rem 0 1rem; text-wrap: pretty;
 }
 
-.hero__logo {
-  width: clamp(4.5rem, 12vw, 7rem); height: auto;
-  margin-bottom: var(--space-2);
-  filter: var(--logo-filter);
+/* STAGE — a project demo (assets/demos.js) in the light of its hue. */
+.stage {
+  position: relative; height: clamp(570px, 45vw, 620px);
+  border-top: 1px solid var(--color-line); overflow: hidden; isolation: isolate;
+  display: grid; place-items: center; --hue-text: initial;
+  background:
+    radial-gradient(48% 58% at 50% 54%, color-mix(in srgb, var(--hue-stage) 58%, transparent), transparent 100%),
+    var(--color-stage);
 }
 
-.hero__title {
-  max-width: 16ch;
-  font-size: var(--text-display);
-  letter-spacing: var(--tracking-tighter);
-  line-height: 1.05;
+/* COMPARISON — the glass card draws its ticks one after another. */
+.vs {
+  display: grid; grid-template-columns: 1fr 84px 0.9fr;
+  padding: 0 var(--gutter) var(--section-gap); align-items: stretch;
 }
-.hero__title em { font-style: italic; color: var(--color-accent-strong); }
-
-.hero__sub {
-  max-width: 50ch;
-  font-size: var(--text-lg);
-  color: var(--color-text-muted);
+.card ul { list-style: none; padding: 0; }
+.card li {
+  display: flex; align-items: center; gap: 1.1rem; min-height: 4.4rem;
+  padding: 0.6rem clamp(1.25rem, 2.4vw, 2.25rem); border-top: 1px solid var(--color-line);
+  font-size: var(--text-lg); line-height: 1.35; position: relative;
+}
+.card--plain li { border-top-style: dashed; color: var(--color-text-muted); }
+.card li i {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid;
+  place-items: center; position: relative; z-index: 1;
+}
+.card li svg {
+  width: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card--glass li i {
+  background: var(--turquoise-700); color: var(--white);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--turquoise-500) 22%, transparent);
+}
+.card--glass li + li::before {
+  content: ""; position: absolute; width: 2px;
+  left: calc(clamp(1.25rem, 2.4vw, 2.25rem) + 15px); top: calc(-50% + 16px);
+  height: calc(100% - 32px); background: var(--turquoise-600); transform-origin: top;
+}
+.card--plain li i { background: var(--color-hover); }
+.vs__mid { display: grid; place-items: center; position: relative; }
+.vs__mid::before {
+  content: ""; position: absolute; inset: 1.5rem auto; left: 50%;
+  border-left: 1.5px dashed var(--glass-edge);
+}
+.vs__mid span {
+  position: relative; width: 52px; height: 52px; border-radius: 50%; display: grid;
+  place-items: center; font-weight: var(--font-weight-bold); background: var(--color-bg);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
+}
+.anim [data-seen]:not(.in) li i { scale: 0; }
+.anim [data-seen]:not(.in) li::before { scale: 1 0; }
+.anim [data-seen] li i {
+  transition: scale 0.5s var(--ease-out-expo); transition-delay: calc(var(--i) * 0.14s);
+}
+.anim [data-seen] li::before {
+  transition: scale 0.3s linear; transition-delay: calc(var(--i) * 0.14s - 0.1s);
 }
 
-.hero__actions { justify-content: center; margin-top: var(--space-3); }
+@media (max-width: 1099px) {
+  .vs { grid-template-columns: 1fr 60px 1fr; }
+}
 
-/* Mobile — full-width, equal CTAs stacked. */
-@media (max-width: 720px) {
-  .home { gap: var(--space-8); }
-  .hero { padding-bottom: 18vh; }
-  .hero__actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 360px; }
+@media (max-width: 899px) {
+  .hero { min-height: 100svh; }
+  .hero .wrap { padding-bottom: 23.5rem; }
+  .hero__text { width: 100%; padding-top: 6.25rem; }
+  .hero__text p { margin: 1rem 0 1.4rem; }
+  .hero__still { width: 60vw; right: 20%; bottom: 22%; }
+  .work { display: block; }
+  .work__list::before { display: none; }
+  .work__side {
+    border-inline: 1px solid var(--color-line); position: sticky; top: var(--topnav-h);
+    z-index: 6; background: var(--color-frost); backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--color-line);
+  }
+  .work__side nav { position: static; padding: 0.5rem; }
+  .spy { grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+  .spy::before, .spy a::before { display: none; }
+  .spy a {
+    margin: 0; padding: 0.4rem; min-height: 52px; justify-content: center; font-size: 0;
+    gap: 0;
+  }
+  .spy img { width: 34px; height: 34px; }
+  .work__item { scroll-margin-top: 69px; }
+  .vs { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .vs__mid::before { display: none; }
+}
+
+@media (max-width: 699px) {
+  .hero .row { gap: 0.6rem; }
+  .card li { font-size: 1.0625rem; min-height: 4rem; }
+  .stage { height: 600px; }
 }

@@ -9,10 +9,10 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <title data-i18n="notFound.metaTitle">404 — Bearvil</title>
-  <meta name="description" content="This page doesn't exist yet." data-i18n-attr="content:notFound.metaDesc" />
+  <meta name="description" content="This page doesn't exist." data-i18n-attr="content:notFound.metaDesc" />
   <meta name="robots" content="noindex" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fbf9f4" />
+  <meta name="theme-color" content="#fbfcfa" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
 
   <!-- Theme + language: set <html data-theme> / <html lang> before first paint (sync, first) -->
@@ -21,33 +21,40 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" />
 
   <!-- Styles: tokens first (single source of truth), then layers -->
   <link rel="stylesheet" href="/assets/css/tokens.css" />
   <link rel="stylesheet" href="/assets/css/base.css" />
   <link rel="stylesheet" href="/assets/css/components.css" />
   <link rel="stylesheet" href="/assets/css/ui.css" />
+  <link rel="stylesheet" href="/assets/css/patterns.css" />
   <link rel="stylesheet" href="/assets/css/404.css" />
 
-  <!-- Shared components: <top-nav>, <main-background> -->
+  <!-- Shared components (<top-nav>, <mail-card>, <site-footer>), translations, motion -->
   <script src="/assets/components.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
+  <script src="/assets/page.js" type="module"></script>
 </head>
 <body>
 
   <top-nav></top-nav>
-  <main-background></main-background>
 
-  <main class="content">
-    <h1 class="code gradient-text">404</h1>
-    <p class="message" data-i18n="notFound.message">This page doesn't exist&nbsp;yet</p>
-    <div class="btn-row not-found__actions">
-      <a class="btn btn--accent" href="/" data-i18n="notFound.home">Back home</a>
-      <a class="btn btn--secondary" href="/work" data-i18n="common.seeAppsPlain">See our work</a>
-    </div>
+  <main id="content" tabindex="-1">
+    <div class="rails" aria-hidden="true"><i class="rails__sun"></i></div>
+    <header class="page-top">
+      <svg class="globe" data-globe aria-hidden="true"></svg>
+      <div class="wrap">
+        <h1 data-split data-i18n="notFound.title">This page <span>doesn't exist.</span></h1>
+        <p class="intro" data-rise data-i18n="notFound.sub">The address may be mistyped, or the page has moved.</p>
+        <div class="row" data-rise>
+          <a class="btn btn--main" href="/"><span data-i18n="notFound.home">Back to home</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+          <a class="btn btn--glass" href="/work" data-i18n="common.seeAppsPlain">See our work</a>
+        </div>
+      </div>
+    </header>
   </main>
 
-  <site-footer></site-footer>
+  <site-footer compact></site-footer>
 </body>
 </html>

@@ -1,12 +1,10 @@
 # Theming (light / dark)
 
-The main site has a **light** and a **dark** theme. Both are driven entirely by
-the design tokens in [`assets/css/tokens.css`](../assets/css/tokens.css); no
-other stylesheet knows which theme is active. This page explains how the theme
-is chosen, how it switches at runtime, and how to add or change a token so it
-works in both themes.
+The main site has a **light** and a **dark** theme, both driven by the tokens in
+[`assets/css/tokens.css`](../assets/css/tokens.css). This page explains how the theme
+is chosen, how it switches at runtime, and how to add a token that works in both.
 
-For the palette itself and the token roles, see [design-system.md](design-system.md).
+For the palette and the token roles, see [design-system.md](design-system.md).
 Privacy-policy pages are standalone and are **not** themed by this system.
 
 ## How the active theme is chosen
@@ -21,9 +19,9 @@ It is set by [`assets/theme.js`](../assets/theme.js), a tiny script that runs
 **before the first paint**, so the page never flashes the wrong theme. Order of
 precedence:
 
-1. the visitor's stored choice — `localStorage` key `bearvil-theme`
-   (`"light"` or `"dark"`, written by the nav toggle);
-2. the system preference — `prefers-color-scheme: dark`;
+1. the visitor's stored choice: `localStorage` key `bearvil-theme`
+   (`"light"` or `"dark"`, written by the header toggle);
+2. the system preference: `prefers-color-scheme: dark`;
 3. otherwise `light`.
 
 `theme.js` must be loaded **synchronously** (no `defer`/`async`) in `<head>`,
@@ -31,19 +29,20 @@ precedence:
 
 ```html
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#fbf9f4" />
+<meta name="theme-color" content="#fbfcfa" />
 …
-<!-- Theme: sets <html data-theme> before first paint (must stay sync, first) -->
+<!-- Theme + language: set <html data-theme> / <html lang> before first paint (sync, first) -->
 <script src="/assets/theme.js"></script>
+<script src="/assets/i18n/boot.js"></script>
 …
 <link rel="stylesheet" href="/assets/css/tokens.css" />
 ```
 
-It is an external same-origin file, so it is allowed by the page CSP
-(`script-src 'self'`) without any inline script.
+It also adds two classes to `<html>`: `js` (JavaScript runs, so static fallbacks step
+aside) and `anim` (motion is welcome, so entrances may start hidden).
 
-**Without JavaScript** no `data-theme` attribute is set and the site renders the
-default light theme (the `:root` tokens).
+**Without JavaScript** no attribute or class is set: the site renders the light
+theme with everything visible.
 
 ## Switching at runtime
 
@@ -51,57 +50,56 @@ The rest of the theme logic lives in [`assets/components.js`](../assets/componen
 
 | Piece | What it does |
 |---|---|
-| Theme toggle in `<top-nav>` | A round `.theme-toggle` button inside `.topnav-actions` (next to the hamburger). Shows a moon in light theme and a sun in dark theme — the icon is the theme you would switch **to**. Its `aria-label`/`title` read "Switch to dark theme" / "Switch to light theme". |
-| `applyTheme(theme, persist)` | Sets `data-theme`, stores the choice in `bearvil-theme` when `persist` is true (the toggle passes `true`), updates every toggle's label and the `theme-color` meta. |
+| Theme toggle in `<top-nav>` | `.theme-toggle`: a moon in light theme, a sun in dark theme, i.e. the theme you would switch **to**. Its `aria-label`/`title` say so in the current language. |
+| `applyTheme(theme, persist)` | Sets `data-theme`, stores the choice when `persist` is true (the toggle), updates the toggle's label and the `theme-color` meta. |
 | `syncThemeColor()` | Copies the computed `--color-bg` into `<meta name="theme-color">`, so the mobile browser chrome matches the page. |
-| `initTheme()` | Runs on load: syncs `theme-color`, then listens for system `prefers-color-scheme` changes and follows them **only while there is no stored choice**. Once the visitor uses the toggle, their pick wins. |
+| `initTheme()` | Runs on load: syncs `theme-color`, then follows system changes **only while there is no stored choice**. |
 
-While swapping, `applyTheme` adds the `.theme-switching` class to `<html>` for
-two animation frames. A rule in `base.css` disables all transitions under that
-class, so every surface changes color at once instead of fading at different
-speeds.
+While swapping, `applyTheme` adds `.theme-switching` to `<html>` for two animation
+frames. A rule in `base.css` disables all transitions under it, so every surface
+changes color at once.
 
-The toggle has no "reset to system" option. To go back to following the system
-setting, remove the `bearvil-theme` key from the browser's local storage.
+The hero and the footer bear watch `data-theme` and read their colors from the tokens
+again. In the hero the toggle also lowers the sun.
+
+The toggle has no "reset to system" option. To follow the system setting again,
+remove the `bearvil-theme` key from the browser's local storage.
 
 ## How `tokens.css` is organised
 
 ```
 :root {
-  1. Primitive palette     raw scales (turquoise, orange, sand, ink, night, mist, states)
-  2. Semantic tokens       LIGHT theme values — the default
+  1. Primitive palette     raw scales
+  2. Semantic tokens       LIGHT theme values, the default
 }
 :root[data-theme="dark"] {
   3. Dark theme            re-points ONLY semantic tokens
 }
+.hue-* / .device-* {
+  4. Scoped tokens         project hues (with dark values), device mockups
+}
 :root {
-  4–9. Type, spacing, radius, motion, z-index, layout — theme-independent
+  5–9. Type, frame, radius, motion, z-index: theme-independent
 }
 ```
 
 Rules:
 
-- Components and pages use **only semantic tokens** (`--color-*`,
-  `--gradient-*`, `--shadow-*`, …), never primitives such as `--turquoise-500`.
-- **No raw hex or `rgba()` values outside `tokens.css`.** If a color is
-  missing, add a semantic token for it (below).
-- The dark block re-points semantic tokens and nothing else. Primitives,
-  type, spacing and other scales are shared by both themes.
+- Components and pages use **semantic or scoped tokens**, not primitives.
+- **No raw hex or `rgba()` values outside `tokens.css`.** If a color is missing, add a
+  token for it.
+- The dark block re-points semantic tokens and nothing else.
 
 ## Adding a token
 
-1. **Need a new hue?** Add it to the primitive palette (section 1) if none of the
-   existing scales fits — for example `--orange-700`. Skip this if an existing
-   primitive works.
-2. **Add the semantic token** to section 2 (light theme), named for its role,
-   not its color:
+1. **Need a new hue?** Add it to the primitive palette if no existing scale fits.
+2. **Add the semantic token** to section 2, named for its role, not its color:
 
    ```css
-   /* 2. SEMANTIC TOKENS — LIGHT THEME */
    --color-highlight: var(--orange-100);
    ```
 
-3. **Give it a dark value** in section 3, `:root[data-theme="dark"]`:
+3. **Give it a dark value** in section 3:
 
    ```css
    :root[data-theme="dark"] {
@@ -109,62 +107,32 @@ Rules:
    }
    ```
 
-   If the light value already works on the dark background, you can leave it
-   out of section 3 — the dark theme then inherits the light value (this is how
-   `--color-success`, `--color-warning` and `--color-danger` share one hue).
-   Only skip it after checking it in dark mode.
+   If the light value also works on the dark background, leave it out of section 3
+   (this is how `--color-accent` stays the same sun). Only skip it after checking.
 
-4. **Use it** in the stylesheet: `background: var(--color-highlight);`
-5. **Check both themes** (see below) and, if the token is part of the visible
-   palette, add a swatch to [`styleguide.html`](../styleguide.html) and a row to
-   the palette table in [design-system.md](design-system.md).
+4. **Use it**: `background: var(--color-highlight);`
+5. **Check both themes** and, if it is part of the visible palette, add it to
+   [`styleguide.html`](../styleguide.html) and to the table in
+   [design-system.md](design-system.md).
 
 Tips:
 
-- **Tinted backgrounds in dark mode** usually work best as a low-alpha version of
-  the hue (`rgba(…, 0.08–0.18)`) rather than a solid dark shade, so they sit
-  naturally on `--color-bg` and `--color-surface`.
-- **Shadows** take their color from `--shadow-color`, an RGB triplet
-  (`20, 58, 64` light, `0, 0, 0` dark). Write new shadows as
-  `rgba(var(--shadow-color), <alpha>)` so they follow the theme.
-- **Composite tokens** (gradients, the Home sky) are defined in both blocks with
-  their own stops, because a gradient that reads well on sand is too bright on
-  night teal.
-- **Images that only work on light** can get a filter token. The logo uses
-  `--logo-filter` (`none` in light, an invert + hue-rotate in dark), applied on
-  the nav, footer and Home hero logo.
-
-## Text on color — pick the right primary token
-
-- `--color-primary-strong` — primary-colored **text** (nav hover and
-  current-page states, secondary buttons, badges, checklist ticks). Light: `--turquoise-700`; dark:
-  `--turquoise-300`, so it stays readable on both backgrounds.
-- `--color-primary-fill` — **solid backgrounds that carry white text** (primary
-  button, `.cta-band`). It stays `--turquoise-700` in both themes.
-
-Never use `--color-primary-fill` as a text color: in dark mode it would be dark
-teal on a dark background. The same split exists for the accent:
-`--color-accent-strong` is accent-colored text (heading `<em>` accents, card
-index numbers); `--color-accent` is the orange CTA fill with
-`--color-accent-text` (dark ink) on top.
-
-## The Home background
-
-`<home-background>` paints `--home-sky` (a gradient) behind the Home hero and
-three drifting wave layers colored by `--wave-back`, `--wave-mid` and
-`--wave-front`. Each wave is a plain colored block cut to shape by a CSS
-`mask-image` (an inline SVG data URI), so the waves follow the theme without
-separate artwork. `--wave-front` is set to `--color-bg`, which makes the hero
-blend into the page sections below it in either theme. See
-[components.md](components.md#home-background).
+- **Tints in dark mode** usually work best as a low-alpha version of the hue
+  (6–18%), so they sit naturally on the background.
+- **Gradients** (hero, footer, glass) have their own stops in both blocks: one that
+  reads well on paper is too bright at night.
+- **Always-dark areas** such as the footer re-point the ordinary tokens for everything
+  inside them (see `.site-footer` in `components.css`), so shared components work
+  there unchanged.
+- **Colors read by JavaScript** go through `reader()` in `assets/bear/gl.js`, which
+  resolves a token to numbers. Wait for `stylesReady` first
+  ([components.md](components.md#stylesready)).
 
 ## Testing both themes
 
-- Use the toggle in the nav, then reload: the choice must persist and the page
-  must not flash the other theme on load.
-- Clear the `bearvil-theme` key, then switch the OS (or DevTools "Emulate CSS
-  prefers-color-scheme") between light and dark: the page should follow it live.
-- Open [`/styleguide`](../styleguide.html) in both themes; it renders every token
-  and primitive from the real stylesheets.
-- Check focus rings, badges, form error states and the `.cta-band` in dark mode —
-  they use the state and primary tokens that change most between themes.
+- Use the toggle, then reload: the choice must persist and the page must not flash
+  the other theme.
+- Clear the `bearvil-theme` key, then switch the system theme (or emulate it in
+  DevTools): the page should follow it live.
+- Open [`/styleguide`](../styleguide.html) in both themes.
+- Check text over the hero, over glass, over the project panels and in the footer.

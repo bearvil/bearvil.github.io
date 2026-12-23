@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bearvil.github.io/assets/og-image.png" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fbf9f4" />
+  <meta name="theme-color" content="#fbfcfa" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
 
   <!-- Theme + language: set <html data-theme> / <html lang> before first paint (sync, first) -->
@@ -33,7 +33,7 @@
   <!-- Fonts: preconnect + non-blocking stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" />
 
   <!-- Styles: tokens first (single source of truth), then layers -->
   <link rel="stylesheet" href="/assets/css/tokens.css" />
@@ -41,248 +41,140 @@
   <link rel="stylesheet" href="/assets/css/components.css" />
   <link rel="stylesheet" href="/assets/css/ui.css" />
   <link rel="stylesheet" href="/assets/css/patterns.css" />
+  <link rel="stylesheet" href="/assets/css/demos.css" />
   <link rel="stylesheet" href="/assets/css/work.css" />
 
-  <!-- Shared components: <top-nav>, <main-background>, email copy, font reveal -->
+  <!-- Shared components (<top-nav>, <mail-card>, <site-footer>), translations, motion -->
   <script src="/assets/components.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
-
-  <!-- If JS is disabled, show content immediately -->
-  <noscript><style>.page-sections { opacity: 1; }</style></noscript>
+  <script src="/assets/page.js" type="module"></script>
+  <script src="/assets/work.js" type="module"></script>
 </head>
 <body>
 
   <top-nav></top-nav>
-  <main-background></main-background>
 
-  <main class="page-sections" id="content" data-font-reveal>
-
-    <!-- Intro -->
-    <header class="section-head section-head--center">
-      <p class="section-head__eyebrow" data-i18n="work.eyebrow">What we build</p>
-      <h1 class="section-head__title" data-i18n="work.title">Software, made with <em>care</em></h1>
-      <p class="section-head__sub" data-i18n="work.sub">Mobile apps, browser extensions and other small tools. Each one does one thing well, works without an account and keeps your data on your device.</p>
+  <main id="content" tabindex="-1">
+    <div class="rails" aria-hidden="true"><i class="rails__sun"></i></div>
+    <header class="page-top">
+      <svg class="globe" data-globe aria-hidden="true"></svg>
+      <div class="wrap">
+        <h1 data-split data-i18n="work.title">Software, <span>made with care.</span></h1>
+        <p class="intro" data-rise data-i18n="work.sub">Mobile apps, browser extensions and other small tools. Each one does one thing well, works without an account and keeps your data on your device.</p>
+      </div>
     </header>
 
-    <!-- Project index: one compact link per project, grouped by type below -->
-    <nav class="project-index" aria-label="All projects" data-i18n-attr="aria-label:work.indexLabel">
-      <a class="card card--interactive card--link project-link" href="#frend-ai">
-        <img class="app-icon app-icon--sm" src="/assets/apps/frend-ai.png" alt="" width="44" height="44" />
-        <span class="project-link__text">
-          <span class="project-link__name">Frend AI</span>
-          <span class="project-link__type" data-i18n="type.mobile">Mobile app</span>
-        </span>
-      </a>
-      <a class="card card--interactive card--link project-link" href="#touchy-fingies">
-        <img class="app-icon app-icon--sm" src="/assets/apps/touchy-fingies.png" alt="" width="44" height="44" />
-        <span class="project-link__text">
-          <span class="project-link__name">Touchy Fingies</span>
-          <span class="project-link__type" data-i18n="type.mobile">Mobile app</span>
-        </span>
-      </a>
-      <a class="card card--interactive card--link project-link" href="#dicty">
-        <img class="app-icon app-icon--sm" src="/assets/apps/dicty.png" alt="" width="44" height="44" />
-        <span class="project-link__text">
-          <span class="project-link__name">Dicty</span>
-          <span class="project-link__type" data-i18n="type.mobile">Mobile app</span>
-        </span>
-      </a>
-      <a class="card card--interactive card--link project-link" href="#bookmark-tab-title">
-        <img class="app-icon app-icon--sm" src="/assets/apps/bookmark-tab-title.png" alt="" width="44" height="44" />
-        <span class="project-link__text">
-          <span class="project-link__name">Bookmark-Tab Title</span>
-          <span class="project-link__type" data-i18n="type.extension">Browser extension</span>
-        </span>
-      </a>
+    <nav class="wrap line cells cells--4 jump" aria-label="All projects" data-i18n-attr="aria-label:work.indexLabel">
+      <a class="cell" href="#frend-ai"><img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="52" height="52"><span><b>Frend AI</b><small data-i18n="type.mobile">Mobile app</small></span></a>
+      <a class="cell" href="#touchy-fingies"><img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="52" height="52"><span><b>Touchy Fingies</b><small data-i18n="type.mobile">Mobile app</small></span></a>
+      <a class="cell" href="#dicty"><img class="app-icon" src="/assets/apps/dicty.png" alt="" width="52" height="52"><span><b>Dicty</b><small data-i18n="type.mobile">Mobile app</small></span></a>
+      <a class="cell" href="#bookmark-tab-title"><img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="52" height="52"><span><b>Bookmark-Tab Title</b><small data-i18n="type.extension">Browser extension</small></span></a>
     </nav>
 
-    <!-- Group: mobile apps -->
-    <header class="section-head project-group" id="mobile-apps">
-      <p class="section-head__eyebrow" data-i18n="work.mobile.eyebrow">Mobile apps</p>
-      <h2 class="section-head__title" data-i18n="work.mobile.title">Calm apps for your <em>phone</em></h2>
-      <p class="section-head__sub" data-i18n="work.mobile.sub">In final testing and coming soon to Google Play.</p>
-    </header>
-
-    <!-- Frend AI -->
-    <section class="feature-row app-showcase" id="frend-ai" aria-labelledby="app-frend">
-      <div class="feature-row__content">
-        <div class="app-id">
-          <img class="app-icon app-icon--md" src="/assets/apps/frend-ai.png" alt="" width="72" height="72" />
-          <div>
-            <h3 class="app-id__name" id="app-frend">Frend AI</h3>
-            <p class="app-id__meta" data-i18n="app.frend.meta">AI chat · Bring your own key</p>
+    <!-- One panel per project; keep the ids, other pages and stores link to them -->
+    <div class="wrap panels">
+      <span class="anchor" id="mobile-apps"></span><span class="anchor" id="frend-ai"></span>
+      <section class="panel hue-frend" aria-labelledby="work-frend">
+        <div class="panel__text">
+          <p class="who"><img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="44" height="44"><span>Frend AI</span></p>
+          <h2 id="work-frend" data-i18n="work.frend.title">All the top AI models, <span>one calm app.</span></h2>
+          <p data-i18n="work.frend.desc">Chat with models from OpenAI, Anthropic, Google, xAI, DeepSeek, Groq and OpenRouter using your own API keys. There is no account and no Bearvil server in between.</p>
+          <ul class="ticks">
+            <li data-i18n="work.frend.f1">Streaming replies with Markdown, tables and code blocks</li>
+            <li data-i18n="work.frend.f2">Voice dictation, attachments and chat export</li>
+            <li data-i18n="work.frend.f3">10 languages, light and dark themes</li>
+          </ul>
+          <dl class="facts">
+            <div><dt data-i18n="work.frend.r1">Account required</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.frend.r2">Bearvil servers</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.frend.r3">Analytics and ads</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.frend.r4">API keys stored</dt><dd data-i18n="work.frend.r4v">On device (Keychain / Keystore)</dd></div>
+          </dl>
+          <div class="row">
+            <span class="state" data-i18n="common.comingSoon">Coming soon to Google Play</span>
+            <a class="more" href="/privacy-policies/frend-ai-pp" target="_blank" rel="noopener"><span data-i18n="common.privacyPolicy">Privacy policy</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
           </div>
         </div>
-        <div class="badge-row">
-          <span class="badge badge--primary" data-i18n="type.mobile">Mobile app</span>
-          <span class="badge badge--accent" data-i18n="common.comingSoon">Coming soon to Google Play</span>
-        </div>
-        <p class="feature-row__title" data-i18n="work.frend.title">All the top AI models, <em>one calm app</em></p>
-        <p class="feature-row__desc" data-i18n="work.frend.desc">Chat with models from OpenAI, Anthropic, Google, xAI, DeepSeek, Groq and OpenRouter using your own API keys. There is no account and no Bearvil server in between — your keys live in your device's secure storage and your conversations are stored only on your phone.</p>
-        <ul class="checklist">
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.frend.f1">Streaming replies with Markdown, tables and code blocks</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.frend.f2">Voice dictation, attachments and chat export</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.frend.f3">10 languages, light and dark themes</span></li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn--secondary btn--sm" href="/privacy-policies/frend-ai-pp" target="_blank" rel="noopener" data-i18n="common.privacyPolicy">Privacy policy</a>
-          <a class="btn btn--link btn--sm" href="/contact" data-i18n="common.questions">Questions? Get in touch <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div class="feature-row__visual feature-visual">
-        <div class="app-spotlight">
-          <img class="app-icon app-icon--lg" src="/assets/apps/frend-ai.png" alt="Frend AI app icon" width="136" height="136" />
-          <span class="app-spotlight__label" data-i18n="work.glance">Privacy at a glance</span>
-        </div>
-        <div class="data-list">
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r1">Account required</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r2">Bearvil servers</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r3">Analytics &amp; ads</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r4">API keys stored</span><span class="data-list__value" data-i18n="work.frend.r4v">On device (Keychain / Keystore)</span></div>
-        </div>
-      </div>
-    </section>
+        <div class="panel__art" data-demo="frend" data-art><img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="136" height="136" loading="lazy"></div>
+      </section>
 
-    <!-- Touchy Fingies -->
-    <section class="feature-row feature-row--reverse app-showcase" id="touchy-fingies" aria-labelledby="app-touchy">
-      <div class="feature-row__content">
-        <div class="app-id">
-          <img class="app-icon app-icon--md" src="/assets/apps/touchy-fingies.png" alt="" width="72" height="72" />
-          <div>
-            <h3 class="app-id__name" id="app-touchy">Touchy Fingies</h3>
-            <p class="app-id__meta" data-i18n="app.touchy.meta">Babies &amp; toddlers · Sensory play</p>
+      <span class="anchor" id="touchy-fingies"></span>
+      <section class="panel hue-touchy" aria-labelledby="work-touchy">
+        <div class="panel__text">
+          <p class="who"><img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="44" height="44"><span>Touchy Fingies</span></p>
+          <h2 id="work-touchy" data-i18n="work.touchy.title">A tap-and-giggle toy <span>for tiny hands.</span></h2>
+          <p data-i18n="work.touchy.desc">A fullscreen smash toy for babies and toddlers: every touch bursts into colorful emojis, letters and numbers with playful sounds and gentle haptics. A hidden parent panel keeps little fingers out of the settings.</p>
+          <ul class="ticks">
+            <li data-i18n="work.touchy.f1">8 themes and 5 sound sets, all sound made on the device</li>
+            <li data-i18n="work.touchy.f2">Big letters, numbers and shapes, optionally spoken aloud</li>
+            <li data-i18n="work.touchy.f3">Parent panel behind a long-press and a math gate</li>
+          </ul>
+          <dl class="facts">
+            <div><dt data-i18n="work.touchy.r1">Internet access</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.touchy.r2">Ads</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.touchy.r3">Tracking and analytics</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.touchy.r4">Works offline</dt><dd>100%</dd></div>
+          </dl>
+          <div class="row">
+            <span class="state" data-i18n="common.comingSoon">Coming soon to Google Play</span>
+            <a class="more" href="/privacy-policies/touchy-fingies-pp" target="_blank" rel="noopener"><span data-i18n="common.privacyPolicy">Privacy policy</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
           </div>
         </div>
-        <div class="badge-row">
-          <span class="badge badge--primary" data-i18n="type.mobile">Mobile app</span>
-          <span class="badge badge--accent" data-i18n="common.comingSoon">Coming soon to Google Play</span>
-        </div>
-        <p class="feature-row__title" data-i18n="work.touchy.title">A tap-and-giggle toy for <em>tiny hands</em></p>
-        <p class="feature-row__desc" data-i18n="work.touchy.desc">A fullscreen smash toy for babies and toddlers: every touch bursts into colorful emojis, letters and numbers with playful sounds and gentle haptics. A hidden parent panel keeps little fingers out of the settings.</p>
-        <ul class="checklist">
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.touchy.f1">8 themes and 5 sound sets, all sound made on the device</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.touchy.f2">Big letters, numbers and shapes, optionally spoken aloud</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.touchy.f3">Parent panel behind a long-press and a math gate</span></li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn--secondary btn--sm" href="/privacy-policies/touchy-fingies-pp" target="_blank" rel="noopener" data-i18n="common.privacyPolicy">Privacy policy</a>
-          <a class="btn btn--link btn--sm" href="/contact" data-i18n="common.questions">Questions? Get in touch <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div class="feature-row__visual feature-visual">
-        <div class="app-spotlight">
-          <img class="app-icon app-icon--lg" src="/assets/apps/touchy-fingies.png" alt="Touchy Fingies app icon" width="136" height="136" />
-          <span class="app-spotlight__label" data-i18n="work.glance">Privacy at a glance</span>
-        </div>
-        <div class="data-list">
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.touchy.r1">Internet access</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.touchy.r2">Ads</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.touchy.r3">Tracking &amp; analytics</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.touchy.r4">Works offline</span><span class="data-list__value">100%</span></div>
-        </div>
-      </div>
-    </section>
+        <div class="panel__art" data-demo="touchy" data-art><img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="136" height="136" loading="lazy"></div>
+      </section>
 
-    <!-- Dicty -->
-    <section class="feature-row app-showcase" id="dicty" aria-labelledby="app-dicty">
-      <div class="feature-row__content">
-        <div class="app-id">
-          <img class="app-icon app-icon--md" src="/assets/apps/dicty.png" alt="" width="72" height="72" />
-          <div>
-            <h3 class="app-id__name" id="app-dicty">Dicty</h3>
-            <p class="app-id__meta" data-i18n="app.dicty.meta">Dictionary · Vocabulary &amp; glossaries</p>
+      <span class="anchor" id="dicty"></span>
+      <section class="panel hue-dicty" aria-labelledby="work-dicty">
+        <div class="panel__text">
+          <p class="who"><img class="app-icon" src="/assets/apps/dicty.png" alt="" width="44" height="44"><span>Dicty</span></p>
+          <h2 id="work-dicty" data-i18n="work.dicty.title">Your words, <span>your dictionary.</span></h2>
+          <p data-i18n="work.dicty.desc">A personal dictionary for learning languages or building your own glossaries of specialist terms. Add words with a description, pronunciation, part of speech and an example. Everything stays on your device.</p>
+          <ul class="ticks">
+            <li data-i18n="work.dicty.f1">Link words as synonyms, antonyms or translations</li>
+            <li data-i18n="work.dicty.f2">Pronunciation with your device's own text-to-speech voices</li>
+            <li data-i18n="work.frend.f3">10 languages, light and dark themes</li>
+          </ul>
+          <dl class="facts">
+            <div><dt data-i18n="work.frend.r1">Account required</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.touchy.r1">Internet access</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.frend.r3">Analytics and ads</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.dicty.r4">Backup</dt><dd data-i18n="work.dicty.r4v">To a file you control</dd></div>
+          </dl>
+          <div class="row">
+            <span class="state" data-i18n="common.comingSoon">Coming soon to Google Play</span>
+            <a class="more" href="/privacy-policies/dicty-pp" target="_blank" rel="noopener"><span data-i18n="common.privacyPolicy">Privacy policy</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
           </div>
         </div>
-        <div class="badge-row">
-          <span class="badge badge--primary" data-i18n="type.mobile">Mobile app</span>
-          <span class="badge badge--accent" data-i18n="common.comingSoon">Coming soon to Google Play</span>
-        </div>
-        <p class="feature-row__title" data-i18n="work.dicty.title">Your words, <em>your dictionary</em></p>
-        <p class="feature-row__desc" data-i18n="work.dicty.desc">A personal dictionary for learning languages or building your own glossaries of specialist terms. Create dictionaries of different types and add words with a description, pronunciation, part of speech and an example. Everything stays on your device — there is no account and nothing to sync.</p>
-        <ul class="checklist">
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.dicty.f1">Link words as synonyms, antonyms or translations</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.dicty.f2">Pronunciation with your device's own text-to-speech voices</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.frend.f3">10 languages, light and dark themes</span></li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn--secondary btn--sm" href="/privacy-policies/dicty-pp" target="_blank" rel="noopener" data-i18n="common.privacyPolicy">Privacy policy</a>
-          <a class="btn btn--link btn--sm" href="/contact" data-i18n="common.questions">Questions? Get in touch <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div class="feature-row__visual feature-visual">
-        <div class="app-spotlight">
-          <img class="app-icon app-icon--lg" src="/assets/apps/dicty.png" alt="Dicty app icon" width="136" height="136" />
-          <span class="app-spotlight__label" data-i18n="work.glance">Privacy at a glance</span>
-        </div>
-        <div class="data-list">
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r1">Account required</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.touchy.r1">Internet access</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r3">Analytics &amp; ads</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.dicty.r4">Backup</span><span class="data-list__value" data-i18n="work.dicty.r4v">To a file you control</span></div>
-        </div>
-      </div>
-    </section>
+        <div class="panel__art" data-demo="dicty" data-art><img class="app-icon" src="/assets/apps/dicty.png" alt="" width="136" height="136" loading="lazy"></div>
+      </section>
 
-    <!-- Group: browser extensions -->
-    <header class="section-head project-group" id="browser-extensions">
-      <p class="section-head__eyebrow" data-i18n="work.ext.eyebrow">Browser extensions</p>
-      <h2 class="section-head__title" data-i18n="work.ext.title">Small tools for your <em>browser</em></h2>
-      <p class="section-head__sub" data-i18n="work.ext.sub">For Chrome and other Chromium-based browsers: Edge, Opera, Brave and Vivaldi.</p>
-    </header>
-
-    <!-- Bookmark-Tab Title -->
-    <section class="feature-row feature-row--reverse app-showcase" id="bookmark-tab-title" aria-labelledby="app-btt">
-      <div class="feature-row__content">
-        <div class="app-id">
-          <img class="app-icon app-icon--md" src="/assets/apps/bookmark-tab-title.png" alt="" width="72" height="72" />
-          <div>
-            <h3 class="app-id__name" id="app-btt">Bookmark-Tab Title</h3>
-            <p class="app-id__meta" data-i18n="app.btt.meta">Tabs · Bookmark names as tab titles</p>
+      <span class="anchor" id="browser-extensions"></span><span class="anchor" id="bookmark-tab-title"></span>
+      <section class="panel hue-btt" aria-labelledby="work-btt">
+        <div class="panel__text">
+          <p class="who"><img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="44" height="44"><span>Bookmark-Tab Title</span></p>
+          <h2 id="work-btt" data-i18n="work.btt.title">Your tabs, <span>named your way.</span></h2>
+          <p data-i18n="work.btt.desc">When the page in a tab is one of your bookmarks, the tab shows the bookmark's name instead of the page title, even when the page keeps changing its own title.</p>
+          <ul class="ticks">
+            <li data-i18n="work.btt.f1">Choose per bookmark how far the name reaches: one address, a section or the whole site</li>
+            <li data-i18n="work.btt.f2">Tells several accounts apart, such as Google's /u/1/ or authuser=1</li>
+            <li data-i18n="work.btt.f3">Set it from the toolbar popup, the settings page or the right-click menu</li>
+          </ul>
+          <dl class="facts">
+            <div><dt data-i18n="work.btt.r1">Network requests</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.frend.r1">Account required</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.frend.r3">Analytics and ads</dt><dd data-i18n="common.none">None</dd></div>
+            <div><dt data-i18n="work.btt.r4">Source code</dt><dd data-i18n="work.btt.r4v">Open (MIT license)</dd></div>
+          </dl>
+          <div class="row">
+            <a class="btn btn--main" href="https://chromewebstore.google.com/detail/bookmark-tab-title/foeboopceefdfpdllkoaknoemkfjecpa" target="_blank" rel="noopener"><span data-i18n="common.addToChrome">Add to Chrome</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+            <a class="btn btn--glass" href="https://github.com/bearvil/bookmark-tab-title" target="_blank" rel="noopener" data-i18n="common.source">Source on GitHub</a>
+            <a class="more" href="/privacy-policies/bookmark-tab-title-pp" target="_blank" rel="noopener"><span data-i18n="common.privacyPolicy">Privacy policy</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
           </div>
         </div>
-        <div class="badge-row">
-          <span class="badge badge--primary" data-i18n="type.extension">Browser extension</span>
-          <span class="badge badge--success" data-i18n="common.onChromeStore">Available in the Chrome Web Store</span>
-        </div>
-        <p class="feature-row__title" data-i18n="work.btt.title">Your tabs, <em>named your way</em></p>
-        <p class="feature-row__desc" data-i18n="work.btt.desc">When the page in a tab is one of your bookmarks, the tab shows the bookmark's name instead of the page title. Rename a bookmark to “Mail – work” and the tab stays “Mail – work”, even when the page keeps changing its own title.</p>
-        <ul class="checklist">
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.btt.f1">Choose per bookmark how far the name reaches: one address, a section or the whole site</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.btt.f2">Tells several accounts apart, such as Google's /u/1/ or authuser=1</span></li>
-          <li class="checklist__item"><span class="checklist__icon" aria-hidden="true">✓</span><span data-i18n="work.btt.f3">Set it from the toolbar popup, the settings page or the right-click menu</span></li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn--accent btn--sm" href="https://chromewebstore.google.com/detail/bookmark-tab-title/foeboopceefdfpdllkoaknoemkfjecpa" target="_blank" rel="noopener" data-i18n="common.addToChrome">Add to Chrome</a>
-          <a class="btn btn--secondary btn--sm" href="/privacy-policies/bookmark-tab-title-pp" target="_blank" rel="noopener" data-i18n="common.privacyPolicy">Privacy policy</a>
-          <a class="btn btn--secondary btn--sm" href="https://github.com/bearvil/bookmark-tab-title" target="_blank" rel="noopener" data-i18n="common.source">Source on GitHub</a>
-          <a class="btn btn--link btn--sm" href="/contact" data-i18n="common.questions">Questions? Get in touch <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div class="feature-row__visual feature-visual">
-        <div class="app-spotlight">
-          <img class="app-icon app-icon--lg" src="/assets/apps/bookmark-tab-title.png" alt="Bookmark-Tab Title extension icon" width="136" height="136" />
-          <span class="app-spotlight__label" data-i18n="work.glance">Privacy at a glance</span>
-        </div>
-        <div class="data-list">
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.btt.r1">Network requests</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r1">Account required</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.frend.r3">Analytics &amp; ads</span><span class="badge badge--success" data-i18n="common.none">None</span></div>
-          <div class="data-list__item"><span class="data-list__name" data-i18n="work.btt.r4">Source code</span><span class="data-list__value" data-i18n="work.btt.r4v">Open (MIT license)</span></div>
-        </div>
-      </div>
-    </section>
+        <div class="panel__art" data-demo="btt" data-art><img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="136" height="136" loading="lazy"></div>
+      </section>
 
-    <!-- Closing CTA -->
-    <section class="cta-band" aria-labelledby="work-cta">
-      <div class="cta-band__text">
-        <h2 class="cta-band__title" id="work-cta" data-i18n="work.ctaTitle">Have a question or an idea?</h2>
-        <p data-i18n="work.ctaBody">Feedback, feature requests, bug reports — every message is read by the person who builds the apps.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--accent btn--lg" href="/contact" data-i18n="common.getInTouchArrow">Get in touch <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
+    </div>
   </main>
 
   <site-footer></site-footer>

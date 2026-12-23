@@ -2,31 +2,34 @@
    tokens.css — THE single source of truth for the design system.
 
    Every other stylesheet (base.css, components.css, ui.css, patterns.css,
-   page CSS) and the styleguide consume ONLY these CSS custom properties —
-   no raw hex/rgba values live outside this file.
+   demos.css, page CSS) and the style guide consume ONLY these CSS custom
+   properties: no raw hex/rgba values live outside this file. The 3D bear reads
+   its colors from here too (assets/bear/).
 
    Link FIRST in <head>, before base.css:
      <link rel="stylesheet" href="/assets/css/tokens.css" />
 
    Structure:
-     1. Primitive palette      — raw color scales (never used by components)
-     2. Semantic tokens (light) — what components use; the default theme
-     3. Dark theme              — re-points ONLY semantic tokens
-     4–10. Type, space, radius, motion, z-index, layout — theme-independent
+     1. Primitive palette        raw color scales
+     2. Semantic tokens (light)  what components use; the default theme
+     3. Dark theme               re-points ONLY semantic tokens
+     4. Scoped tokens            project hues, device mockups (class-based)
+     5–9. Type, frame, radius, motion, z-index: theme-independent
 
    Theming: /assets/theme.js sets <html data-theme="light|dark"> before the
    first paint (stored choice → system preference → light). Without JS the
    site renders the light theme. To retheme, edit sections 2 and 3 only.
 
-   Theme: "Caribbean / beach" — turquoise sea + pastel orange sun on warm sand
-   neutrals (light), or on deep night-lagoon teal (dark).
+   Theme: "Caribbean / beach": turquoise sea and a pastel orange sun on pale
+   paper (light), or on a near-black night sea (dark).
    Privacy-policy pages are standalone and do NOT use this file.
    ========================================================================= */
 
 :root {
   /* ---------------------------------------------------------------------
-     1. PRIMITIVE PALETTE — raw scales. Components never reference these
-     directly; they go through the semantic tokens in sections 2 and 3.
+     1. PRIMITIVE PALETTE — raw scales. Components go through
+     the semantic tokens below; only the logo line, the bear and the art
+     behind the devices use a primitive on purpose (same in both themes).
      --------------------------------------------------------------------- */
 
   /* Turquoise — primary / the Caribbean sea */
@@ -46,46 +49,42 @@
   --orange-100: #ffe6d3;
   --orange-200: #ffcfac;
   --orange-300: #ffb783;
-  --orange-400: #ff9e5c;   /* CTA fill */
+  --orange-400: #ff9e5c;   /* the sun */
   --orange-500: #fb8742;
   --orange-600: #e5702c;
+  --orange-700: #c65a1e;
+  --orange-800: #a8460f;   /* readable text on orange-50 */
 
-  /* Sand — warm light neutrals */
-  --sand-50:  #fdfcf9;
-  --sand-100: #fbf9f4;   /* light page background */
-  --sand-200: #f2eee6;
-  --sand-300: #dce6e1;
-  --sand-400: #b3b9b2;
+  /* Paper and sand — light neutrals */
+  --paper:    #fbfcfa;   /* light page background, the beach by day */
+  --sand-300: #dce6e1;   /* wet sand at the waterline */
 
   /* Ink — deep teal-tinted text */
   --ink-900: #143a40;
   --ink-700: #2c565b;
-  --ink-500: #5a7a7e;
-  --ink-300: #8aa3a5;
+  --ink-600: #416268;   /* light-theme muted text */
 
-  /* Night — deep lagoon neutrals for the dark theme */
-  --night-950: #08171a;   /* dark page background */
-  --night-900: #0d2125;   /* raised surface */
-  --night-800: #132c31;   /* panel */
-  --night-700: #1d3b40;   /* border */
-  --night-600: #2a4f55;   /* strong border */
-  --mist-100:  #e6f1f0;   /* dark-theme text */
-  --mist-300:  #a6bfc0;   /* dark-theme muted text */
-  --mist-500:  #73908f;   /* dark-theme subtle text */
+  /* Abyss — night sea neutrals for the dark theme */
+  --abyss-950: #02090b;   /* dark page background */
+  --abyss-900: #051216;
+  --abyss-850: #071519;   /* raised surface */
+  --abyss-700: #0a2c33;
+  --abyss-600: #0b444d;
+  --mist-100:  #eef7f7;   /* dark-theme text */
+  --mist-300:  #9cb7ba;   /* dark-theme muted text */
 
   /* Semantic hues */
   --green-500: #3dae6b;
   --green-700: #237a47;
   --green-300: #7fd6a2;
   --amber-500: #f2b441;
-  --amber-700: #946514;
+  --amber-700: #80540b;
   --amber-300: #f6cd7c;
   --coral-500: #e5564b;
   --coral-700: #b23529;
   --coral-300: #f19087;
 
   --white: #ffffff;
-  --black: #000000;
 
   /* ---------------------------------------------------------------------
      2. SEMANTIC TOKENS — LIGHT THEME (default). Components use only these.
@@ -93,95 +92,61 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg:            var(--sand-100);
-  --color-bg-tint:       var(--turquoise-50);    /* <main-background> wash */
-  --color-surface:       var(--white);
-  --color-surface-2:     var(--sand-200);
-  --color-frost:         rgba(251, 249, 244, 0.6);   /* nav/footer at rest */
-  --color-frost-strong:  rgba(251, 249, 244, 0.88);  /* nav once scrolled */
+  --color-bg:      var(--paper);
+  --color-surface: var(--white);
+  --color-stage:   #eef7f7;                    /* behind the devices on Home */
+  --color-hover:   rgba(24, 168, 186, 0.08);   /* tint under the pointer */
+  --color-frost:   rgba(251, 252, 250, 0.84);  /* header once scrolled */
+  --color-glow:    rgba(101, 212, 222, 0.34);  /* soft light behind glass */
+  --color-veil:    var(--turquoise-900);       /* dims a covered panel */
+  --veil-strength: 0.65;
 
-  /* Borders */
-  --color-border-subtle: #eaf1ef;
-  --color-border:        var(--sand-300);
-  --color-border-strong: var(--sand-400);
-  /* Dark low-alpha hairline for frosted surfaces over the background: stays
-     visible over both the light and the teal ends of the gradient. */
-  --color-border-frosted: rgba(20, 58, 64, 0.16);
+  /* Glass: a translucent fill, a hairline edge and a lit top edge */
+  --glass-fill:  linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(235, 250, 252, 0.5));
+  --glass-edge:  rgba(11, 91, 102, 0.2);
+  --glass-shine: rgba(255, 255, 255, 0.95);
+
+  /* Lines: the meridians, parallels and dividers */
+  --color-line: rgba(11, 80, 92, 0.15);
 
   /* Text */
-  --color-text:         var(--ink-900);
-  --color-text-muted:   var(--ink-500);
-  --color-text-subtle:  var(--ink-300);
-  --color-text-on-fill: var(--white);
+  --color-text:        var(--ink-900);
+  --color-text-muted:  var(--ink-600);
+  --color-text-accent: var(--turquoise-700);   /* second half of a heading */
+  --color-link:        var(--turquoise-800);
 
-  /* Primary (turquoise) */
-  --color-primary:            var(--turquoise-500);   /* borders, focus, icons */
-  --color-primary-hover:      var(--turquoise-600);
-  --color-primary-strong:     var(--turquoise-700);   /* primary-colored TEXT */
-  --color-primary-fill:       var(--turquoise-700);   /* solid bg under white text */
-  --color-primary-fill-hover: var(--turquoise-800);
-  --color-primary-soft:       var(--turquoise-100);   /* tinted backgrounds */
-  --color-primary-softer:     var(--turquoise-50);
-
-  /* Accent (orange) */
-  --color-accent:        var(--orange-400);
-  --color-accent-hover:  var(--orange-500);
-  --color-accent-strong: var(--orange-600);   /* <em> accents in headings */
-  --color-accent-soft:   var(--orange-100);
-  --color-accent-text:   var(--ink-900);      /* dark text on orange CTA */
-
-  /* Links */
-  --color-link:       var(--turquoise-700);
-  --color-link-hover: var(--turquoise-800);
-
-  /* Focus */
-  --color-focus: var(--turquoise-500);
-
-  /* States — base hue, tinted background, readable text */
-  --color-success:      var(--green-500);
-  --color-success-soft: rgba(61, 174, 107, 0.16);
+  /* Accents */
+  --color-primary: var(--turquoise-600);   /* progress, ticks, active edges */
+  --color-accent:  var(--orange-400);      /* the sun: one small point per view */
+  --color-focus:   var(--turquoise-500);
   --color-success-text: var(--green-700);
-  --color-warning:      var(--amber-500);
-  --color-warning-soft: rgba(242, 180, 65, 0.20);
-  --color-warning-text: var(--amber-700);
-  --color-danger:       var(--coral-500);
-  --color-danger-soft:  rgba(229, 86, 75, 0.16);
-  --color-danger-text:  var(--coral-700);
-  --color-danger-ring:  rgba(229, 86, 75, 0.30);
-  --color-info:         var(--turquoise-500);
 
-  /* Gradients */
-  --gradient-brand: linear-gradient(135deg,
-    var(--turquoise-800) 0%, var(--turquoise-600) 55%, var(--turquoise-400) 100%);
-  --gradient-sun: linear-gradient(135deg,
-    var(--orange-600) 0%, var(--orange-500) 60%, var(--turquoise-500) 130%);
-  --gradient-meter: linear-gradient(90deg, var(--turquoise-500), var(--turquoise-300));
+  /* Main button: ink by day, white by night, with an orange sun inside */
+  --btn-main-bg:         var(--ink-900);
+  --btn-main-text:       var(--white);
+  --btn-main-sun:        linear-gradient(var(--orange-300), var(--orange-400));
+  --btn-main-text-hover: var(--ink-900);
 
-  /* <home-background> — sky gradient + three wave layers (back → front) */
-  --home-sky: linear-gradient(160deg,
-    var(--sand-50) 0%, var(--turquoise-50) 45%,
-    var(--turquoise-200) 75%, var(--turquoise-400) 100%);
-  --wave-back:  var(--turquoise-200);
-  --wave-mid:   var(--turquoise-400);
-  --wave-front: var(--color-bg);   /* blends the hero into the page */
+  /* Hero before the scene is drawn, and without WebGL: sky, sea, beach */
+  --hero-still: linear-gradient(var(--color-bg), var(--turquoise-50) 40%, var(--turquoise-200) 67%,
+    var(--turquoise-400) 67%, var(--turquoise-600) 90%, var(--color-bg) 92%);
+  --hero-text: var(--ink-700);
 
-  /* Brand mark — the logo PNG is drawn for light backgrounds */
-  --logo-filter: none;
+  /* Footer: always a sea, so it brings its own line, glass and text */
+  --footer-bg: radial-gradient(50% 62% at 72% 62%, rgba(24, 168, 186, 0.5), transparent 75%),
+    linear-gradient(#0a616d, var(--turquoise-900));
+  --footer-line:        rgba(204, 242, 245, 0.17);
+  --footer-text-muted:  #cdeaed;
+  --footer-glass:       linear-gradient(160deg, rgba(158, 229, 235, 0.16), rgba(6, 42, 49, 0.4));
+  --footer-glass-edge:  rgba(204, 242, 245, 0.26);
+  --footer-glass-shine: rgba(204, 242, 245, 0.3);
+  --footer-panel:       linear-gradient(160deg, rgba(6, 42, 49, 0.62), rgba(4, 28, 33, 0.74));
+  --footer-hint:        #d9f3f5;
 
-  /* Shadows — tight contact layer + soft ambient layer */
-  --shadow-color: 20, 58, 64;   /* RGB triplet, used with alpha below */
-  --shadow-sm: 0 1px 1px rgba(var(--shadow-color), 0.04), 0 3px 8px rgba(var(--shadow-color), 0.06);
-  --shadow-md: 0 2px 3px rgba(var(--shadow-color), 0.05), 0 10px 24px rgba(var(--shadow-color), 0.10);
-  --shadow-lg: 0 4px 6px rgba(var(--shadow-color), 0.06), 0 24px 56px rgba(var(--shadow-color), 0.16);
-  --shadow-focus: 0 0 0 3px rgba(24, 168, 186, 0.35);
-
-  /* Component aliases */
-  --btn-primary-bg:       var(--color-primary-fill);
-  --btn-primary-bg-hover: var(--color-primary-fill-hover);
-  --btn-primary-text:     var(--color-text-on-fill);
-  --btn-accent-bg:        var(--color-accent);
-  --btn-accent-bg-hover:  var(--color-accent-hover);
-  --btn-accent-text:      var(--color-accent-text);
+  /* Shadows */
+  --shadow-menu:  0 30px 60px -20px rgba(2, 20, 24, 0.35);
+  --shadow-card:  0 40px 90px -40px color-mix(in srgb, var(--turquoise-700) 70%, transparent);
+  --shadow-panel: 0 40px 110px -30px rgba(0, 14, 18, 0.6);
 }
 
 /* ---------------------------------------------------------------------
@@ -190,159 +155,145 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:            var(--night-950);
-  --color-bg-tint:       var(--night-950);
-  --color-surface:       var(--night-900);
-  --color-surface-2:     var(--night-800);
-  --color-frost:         rgba(8, 23, 26, 0.6);
-  --color-frost-strong:  rgba(8, 23, 26, 0.88);
+  --color-bg:      var(--abyss-950);
+  --color-surface: var(--abyss-850);
+  --color-stage:   #040f12;
+  --color-hover:   rgba(158, 229, 235, 0.06);
+  --color-frost:   rgba(2, 9, 11, 0.82);
+  --color-glow:    rgba(16, 144, 160, 0.3);
+  --color-veil:    var(--abyss-950);
+  --veil-strength: 1;
 
-  --color-border-subtle:  #17333a;
-  --color-border:         var(--night-700);
-  --color-border-strong:  var(--night-600);
-  --color-border-frosted: rgba(166, 191, 192, 0.16);
+  --glass-fill:  linear-gradient(160deg, rgba(158, 229, 235, 0.13), rgba(158, 229, 235, 0.035));
+  --glass-edge:  rgba(158, 229, 235, 0.2);
+  --glass-shine: rgba(204, 242, 245, 0.24);
 
-  --color-text:         var(--mist-100);
-  --color-text-muted:   var(--mist-300);
-  --color-text-subtle:  var(--mist-500);
-  --color-text-on-fill: var(--white);
+  --color-line: rgba(158, 229, 235, 0.13);
 
-  --color-primary:            var(--turquoise-400);
-  --color-primary-hover:      var(--turquoise-300);
-  --color-primary-strong:     var(--turquoise-300);
-  --color-primary-fill:       var(--turquoise-700);
-  --color-primary-fill-hover: var(--turquoise-600);
-  --color-primary-soft:       rgba(51, 191, 206, 0.16);
-  --color-primary-softer:     rgba(51, 191, 206, 0.08);
+  --color-text:        var(--mist-100);
+  --color-text-muted:  var(--mist-300);
+  --color-text-accent: var(--turquoise-300);
+  --color-link:        var(--turquoise-300);
 
-  --color-accent:        var(--orange-400);
-  --color-accent-hover:  var(--orange-300);
-  --color-accent-strong: var(--orange-400);
-  --color-accent-soft:   rgba(255, 158, 92, 0.14);
-  --color-accent-text:   var(--ink-900);
-
-  --color-link:       var(--turquoise-300);
-  --color-link-hover: var(--turquoise-200);
-
-  --color-focus: var(--turquoise-400);
-
-  --color-success-soft: rgba(61, 174, 107, 0.18);
+  --color-primary: var(--turquoise-400);
+  --color-focus:   var(--turquoise-400);
   --color-success-text: var(--green-300);
-  --color-warning-soft: rgba(242, 180, 65, 0.16);
-  --color-warning-text: var(--amber-300);
-  --color-danger-soft:  rgba(229, 86, 75, 0.18);
-  --color-danger-text:  var(--coral-300);
-  --color-danger-ring:  rgba(229, 86, 75, 0.40);
 
-  --gradient-brand: linear-gradient(135deg,
-    var(--turquoise-200) 0%, var(--turquoise-300) 50%, var(--turquoise-500) 100%);
-  --gradient-sun: linear-gradient(135deg,
-    var(--orange-300) 0%, var(--orange-400) 60%, var(--turquoise-300) 130%);
+  --btn-main-bg:   var(--white);
+  --btn-main-text: var(--ink-900);
 
-  --home-sky: linear-gradient(160deg,
-    var(--night-950) 0%, var(--night-900) 45%,
-    var(--turquoise-900) 80%, var(--turquoise-800) 100%);
-  --wave-back:  var(--turquoise-800);
-  --wave-mid:   var(--turquoise-700);
-  --wave-front: var(--color-bg);
+  --hero-still: linear-gradient(var(--color-bg), var(--abyss-900) 40%, var(--abyss-700) 67%,
+    var(--abyss-600) 67%, var(--abyss-900) 90%, var(--color-bg) 92%);
+  --hero-text: var(--color-text-muted);
 
-  /* Re-colors the navy/teal line mark into a light mint on dark surfaces. */
-  --logo-filter: invert(1) hue-rotate(180deg) brightness(1.15);
-
-  --shadow-color: 0, 0, 0;
-  --shadow-sm: 0 1px 1px rgba(var(--shadow-color), 0.30), 0 3px 8px rgba(var(--shadow-color), 0.25);
-  --shadow-md: 0 2px 3px rgba(var(--shadow-color), 0.30), 0 10px 24px rgba(var(--shadow-color), 0.35);
-  --shadow-lg: 0 4px 6px rgba(var(--shadow-color), 0.30), 0 24px 56px rgba(var(--shadow-color), 0.50);
-  --shadow-focus: 0 0 0 3px rgba(51, 191, 206, 0.45);
+  --footer-bg: radial-gradient(50% 58% at 72% 60%, rgba(16, 144, 160, 0.3), transparent 75%),
+    linear-gradient(var(--color-bg), var(--abyss-900) 60%, var(--abyss-700));
+  --footer-line:       rgba(158, 229, 235, 0.13);
+  --footer-text-muted: #a9c6c9;
 }
 
-:root {
-  /* ---------------------------------------------------------------------
-     4. TYPOGRAPHY — Inter everywhere, ~1.25 modular scale.
-     --------------------------------------------------------------------- */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: var(--font-sans);
-  --font-heading: var(--font-sans);
+/* ---------------------------------------------------------------------
+   4. SCOPED TOKENS — set by a class, read by everything inside it.
+   --------------------------------------------------------------------- */
 
-  --text-xs:   0.75rem;    /* 12 */
-  --text-sm:   0.875rem;   /* 14 */
-  --text-base: 1rem;       /* 16 */
-  --text-lg:   1.125rem;   /* 18 */
-  --text-xl:   1.25rem;    /* 20 */
-  --text-2xl:  1.5rem;     /* 24 */
-  --text-3xl:  2rem;       /* 32 */
-  --text-4xl:  2.5rem;     /* 40 */
-  --text-5xl:  3.25rem;    /* 52 */
-  --text-display: clamp(2.5rem, 6vw, 4.5rem);   /* page hero headline */
+/* One hue per project: field, shape and sun behind the device, the glow on the
+   Home stage, the panel's text side, and readable text on it */
+.hue-frend  { --hue-field: var(--turquoise-500); --hue-stage: var(--turquoise-500); --hue-shape: var(--turquoise-300); --hue-sun: var(--turquoise-800); --hue-panel: var(--turquoise-50); --hue-text: var(--turquoise-700); }
+.hue-touchy { --hue-field: var(--orange-500); --hue-stage: var(--orange-700); --hue-shape: var(--orange-300); --hue-sun: var(--orange-600); --hue-panel: var(--orange-50); --hue-text: var(--orange-800); }
+.hue-dicty  { --hue-field: var(--turquoise-800); --hue-stage: var(--turquoise-800); --hue-shape: var(--turquoise-600); --hue-sun: var(--turquoise-900); --hue-panel: #e6f3f3; --hue-text: var(--turquoise-800); }
+.hue-btt    { --hue-field: var(--amber-500); --hue-stage: var(--orange-700); --hue-shape: var(--amber-300); --hue-sun: var(--orange-500); --hue-panel: #fff8e9; --hue-text: var(--amber-700); }
+[data-theme="dark"] .hue-frend  { --hue-panel: #04181c; --hue-text: var(--turquoise-300); }
+[data-theme="dark"] .hue-touchy { --hue-panel: #170c05; --hue-text: var(--orange-300); }
+[data-theme="dark"] .hue-dicty  { --hue-panel: #031114; --hue-text: var(--turquoise-200); }
+[data-theme="dark"] .hue-btt    { --hue-panel: #141004; --hue-text: var(--amber-300); }
+
+/* Device mockups keep their own light or dark look in both themes */
+.device-dark {
+  --device-bg: #061a1f; --device-surface: #0e2f36; --device-screen: linear-gradient(170deg, #0c3a43, #061a1f 55%);
+  --device-text: #eef7f7; --device-text-muted: #a5c0c3; --device-line: rgba(158, 229, 235, 0.16);
+}
+.device-light {
+  --device-bg: #f1f7f7; --device-surface: var(--white);
+  --device-text: var(--ink-900); --device-text-muted: #4a6a6f; --device-line: rgba(20, 58, 64, 0.14);
+  --device-field-edge: #9db4b7; --device-switch-off: #8aa3a5;
+}
+:root {
+  --device-bezel:      #0a1416;
+  --device-rim:        rgba(204, 242, 245, 0.28);
+  --device-shadow:     0 50px 90px -25px rgba(0, 16, 20, 0.65), 0 25px 45px -25px rgba(0, 16, 20, 0.6);
+  --device-tab-text:   #c3d8da;
+  --device-float:      rgba(4, 24, 29, 0.82);      /* glass card over a device */
+  --device-float-edge: rgba(204, 242, 245, 0.3);
+  --device-chip:       rgba(204, 242, 245, 0.12);
+  --device-chip-hover: rgba(204, 242, 245, 0.2);
+  --device-play:       linear-gradient(150deg, var(--turquoise-800), #062a31);
+
+  /* ---------------------------------------------------------------------
+     5. TYPOGRAPHY — Nunito everywhere (variable, 400–800).
+     --------------------------------------------------------------------- */
+  --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-sm:    0.95rem;
+  --text-base:  1.0625rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.375rem;
+  --text-intro: clamp(1.15rem, 1.5vw, 1.35rem);
+  --text-h2:    clamp(1.9rem, 3.3vw, 2.95rem);
+  --text-h1:    clamp(2.6rem, 5.2vw, 4.75rem);
 
   --font-weight-normal:   400;
-  --font-weight-semibold: 600;
-  --font-weight-bold:     700;
-  --font-weight-extra:    800;
-
-  --leading-tight:  1.15;
-  --leading-snug:   1.3;
-  --leading-normal: 1.6;
-
-  --tracking-tight:  -0.01em;
-  --tracking-tighter: -0.025em;   /* large display headings */
-  --tracking-normal: 0;
-  --tracking-wide:   0.08em;
-  --tracking-wider:  0.22em;      /* uppercase nav / labels */
+  --font-weight-semibold: 650;
+  --font-weight-heading:  680;
+  --font-weight-bold:     720;
 
   /* ---------------------------------------------------------------------
-     5. SPACING — 4px base scale.
+     6. FRAME — the page grid. Two outer lines run down every page; a
+     quarter of the frame is always a whole number of pixels, so every
+     vertical line meets the next one (see docs/styling.md).
      --------------------------------------------------------------------- */
-  --space-1:  0.25rem;   /* 4  */
-  --space-2:  0.5rem;    /* 8  */
-  --space-3:  0.75rem;   /* 12 */
-  --space-4:  1rem;      /* 16 */
-  --space-5:  1.5rem;    /* 24 */
-  --space-6:  2rem;      /* 32 */
-  --space-7:  3rem;      /* 48 */
-  --space-8:  4rem;      /* 64 */
-  --space-9:  6rem;      /* 96 */
+  --frame:      min(1320px, 100% - 2 * clamp(0.75rem, 3.2vw, 3.25rem));
+  --frame-edge: auto;
+  --gutter:      clamp(1.1rem, 2.9vw, 2.6rem);   /* text inset from a line */
+  --section-gap: clamp(4.5rem, 9vw, 8rem);
+  --topnav-h:    76px;
 
   /* ---------------------------------------------------------------------
-     6. RADIUS.
+     7. RADIUS.
      --------------------------------------------------------------------- */
-  --radius-sm:   6px;
-  --radius-md:   12px;
-  --radius-lg:   20px;
-  --radius-xl:   28px;
-  --radius-icon: 22.5%;   /* app-icon "squircle" corner, relative to size */
-  --radius-pill: 999px;
+  --radius-bar:   12px;    /* header controls and menus */
+  --radius-panel: 18px;    /* footer panel */
+  --radius-cell:  24px;
+  --radius-card:  28px;
+  --radius-icon:  22.5%;   /* app-icon "squircle" corner, relative to size */
+  --radius-pill:  999px;
 
   /* ---------------------------------------------------------------------
-     7. MOTION.
+     8. MOTION.
      --------------------------------------------------------------------- */
-  --transition-fast: 0.15s ease;
-  --transition-base: 0.3s ease;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* ---------------------------------------------------------------------
-     8. Z-INDEX.
+     9. Z-INDEX.
      --------------------------------------------------------------------- */
-  --z-background: 0;
-  --z-content:    10;
-  --z-overlay:    30;
-  --z-nav:        35;
-  --z-nav-toggle: 40;
-  --z-toast:      50;
-
-  /* ---------------------------------------------------------------------
-     9. LAYOUT — shared layout constants.
-     --------------------------------------------------------------------- */
-  --topnav-h: 72px;        /* fixed <top-nav> bar height */
-  --content-max: 1080px;   /* .page-sections column */
-  --chrome-max: 1160px;    /* nav / footer inner width */
+  --z-frame:  5;    /* the page frame lines */
+  --z-top:    6;    /* hero and page tops cover the frame */
+  --z-topnav: 40;
+  --z-skip:   60;
 }
 
-/* CJK font stacks — Inter has no Chinese/Japanese glyphs, so name the native
-   system fonts for each script (keeps Latin words in Inter). */
+@supports (width: round(down, 9px, 8px)) {
+  :root {
+    --frame:      round(down, min(1320px, 100% - 2 * clamp(0.75rem, 3.2vw, 3.25rem)), 8px);
+    --frame-edge: round(down, (100% - var(--frame)) / 2, 1px);
+  }
+}
+@media (max-width: 899px) { :root { --topnav-h: 68px; } }
+
+/* CJK font stacks — Nunito has no Chinese/Japanese glyphs, so name the native
+   system fonts for each script (keeps Latin words in Nunito). */
 :root:lang(zh) {
-  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-sans: 'Nunito', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 :root:lang(ja) {
-  --font-sans: 'Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', system-ui, sans-serif;
+  --font-sans: 'Nunito', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', system-ui, sans-serif;
 }

@@ -3,213 +3,215 @@
    Works on GitHub Pages (or any static host) as-is.
 
    Usage on any page (link the component styles too):
-     <link rel="stylesheet" href="/assets/css/components.css" />
      <script src="/assets/components.js" defer></script>
 
-     <top-nav></top-nav>                        → fixed top bar: logo, links,
-                                                   privacy dropdown, language menu
-                                                   (<lang-switch>, i18n.js), theme
-                                                   toggle, mobile menu
-     <main-background></main-background>        → flat, subtle background color
-                                                   (used on every page but Home)
-     <home-background></home-background>        → animated wave sky behind the
-                                                   Home hero (Home page only)
+     <top-nav></top-nav>            → skip link and fixed header: logo, links,
+                                      privacy dropdown, language menu
+                                      (<lang-switch>, i18n.js), theme toggle,
+                                      fullscreen menu on small screens
+     <mail-card>…</mail-card>       → the address on a glass card, click copies it
+     <site-footer></site-footer>    → contact, links and the bear; add `compact`
+                                      to leave the contact part out
 
-   Extra behaviors (opt-in via data attributes):
-     <a data-copy-email href="mailto:...">      → click copies address; feedback via a
-                                                   nearby .copied-toast or [data-copy-hint]
-     <main id="content" data-font-reveal>       → fades in after display font loads
+   Extra behavior (opt-in via data attributes):
+     <a data-copy-email href="mailto:…">  → click copies the address and swaps
+                                            the text of a nearby [data-copy-hint]
 
-   Visual styles for these components live in /assets/css/components.css.
+   Visual styles live in /assets/css/components.css. Motion, the page frame and
+   the footer bear start in /assets/page.js.
    ========================================================================= */
 'use strict';
 
-/* ------------------------------------------------------------------ *
- *  <top-nav> — fixed top bar: logo, inline links, privacy dropdown,
- *  and a hamburger that opens a fullscreen menu on small screens.
- *  Edit the links in ONE place here; every page picks them up.
- * ------------------------------------------------------------------ */
+/* Edit the links in ONE place here; the header, the mobile menu and the footer
+   pick them up. Labels are English; `key` is the translation key. */
 const NAV_LINKS = [
-  { href: '/',        label: 'Home',    key: 'nav.home' },
+  { href: '/',        label: 'Home',     key: 'nav.home' },
   { href: '/work',    label: 'Projects', key: 'nav.work' },
-  { href: '/about',   label: 'About',   key: 'nav.about' },
-  { href: '/contact', label: 'Contact', key: 'nav.contact' },
+  { href: '/about',   label: 'About',    key: 'nav.about' },
+  { href: '/contact', label: 'Contact',  key: 'nav.contact' },
 ];
 
-const PRIVACY_LINKS = [
-  { href: '/privacy-policies/touchy-fingies-pp', label: 'Touchy Fingies' },
-  { href: '/privacy-policies/frend-ai-pp',       label: 'Frend AI' },
-  { href: '/privacy-policies/dicty-pp',          label: 'Dicty' },
-  { href: '/privacy-policies/bookmark-tab-title-pp', label: 'Bookmark-Tab Title' },
+/* `policy` pages are standalone and open in a new tab. */
+const PROJECTS = [
+  { name: 'Frend AI',           href: '/work#frend-ai',           policy: '/privacy-policies/frend-ai-pp' },
+  { name: 'Touchy Fingies',     href: '/work#touchy-fingies',     policy: '/privacy-policies/touchy-fingies-pp' },
+  { name: 'Dicty',              href: '/work#dicty',              policy: '/privacy-policies/dicty-pp' },
+  { name: 'Bookmark-Tab Title', href: '/work#bookmark-tab-title', policy: '/privacy-policies/bookmark-tab-title-pp' },
 ];
 
-/* Theme toggle icons — the moon shows in light theme (switch to dark) and the
-   sun in dark theme; visibility is handled in components.css. */
+const EMAIL = 'bearvil.info@gmail.com';
+
+const icon = (box, paths, cls) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 ${box} ${box}" aria-hidden="true">${paths}</svg>`;
+const CHEVRON = icon(12, '<path d="m3 4.5 3 3 3-3"/>');
+const BURGER = icon(24, '<path d="M4 8.500h16M4 15.500h16"/>');
+/* The moon shows in light theme (switch to dark), the sun in dark theme. */
 const THEME_ICONS =
-  '<svg class="theme-toggle__icon theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
-  '<svg class="theme-toggle__icon theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  icon(24, '<path d="M20.5 14.200A8.5 8.5 0 0 1 9.8 3.500a8.5 8.5 0 1 0 10.7 10.700Z"/>', 'i-moon') +
+  icon(24, '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.200M12 19.300v2.200M2.5 12h2.200M19.3 12h2.200M5.3 5.300l1.6 1.600M17.1 17.100l1.6 1.600M5.3 18.700l1.6-1.600M17.1 6.900l1.6-1.6"/>', 'i-sun');
 
-const CHEVRON = '<svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const BRAND = '<a class="brand" href="/"><img src="/assets/bear-line.svg" alt="" width="40" height="34">Bearvil</a>';
 
-/* Returns a predicate that marks the link matching the current path with
-   aria-current="page". Shared by <top-nav> and <site-footer>. */
-function currentPathMatcher() {
+/* ------------------------------------------------------------------ *
+ *  Shared helpers
+ * ------------------------------------------------------------------ */
+
+/* ' aria-current="page"' for the link that matches the current path. */
+function currentAttr(href) {
   const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  return href => ((href.replace(/\/$/, '') || '/') === path ? ' aria-current="page"' : '');
+  return href === path ? ' aria-current="page"' : '';
+}
+const navLink = (l, cls) =>
+  `<a${cls ? ` class="${cls}"` : ''} href="${l.href}"${currentAttr(l.href)} data-i18n="${l.key}">${l.label}</a>`;
+const policyLink = p => `<a href="${p.policy}" target="_blank" rel="noopener">${p.name}</a>`;
+
+/* A .drop__btn that opens the menu after it. Escape, a click elsewhere and
+   leaving with the keyboard close it. Returns close(). Also used by i18n.js. */
+function bindDropdown(drop) {
+  const btn = drop.querySelector('.drop__btn');
+  const set = open => btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+  btn.addEventListener('click', () => set(!isOpen()));
+  document.addEventListener('click', e => { if (!drop.contains(e.target)) set(false); });
+  drop.addEventListener('focusout', e => { if (e.relatedTarget && !drop.contains(e.relatedTarget)) set(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    if (drop.contains(document.activeElement)) btn.focus();
+    set(false);
+  });
+  return () => set(false);
 }
 
+/* ------------------------------------------------------------------ *
+ *  <top-nav>
+ * ------------------------------------------------------------------ */
 class TopNav extends HTMLElement {
   connectedCallback() {
     if (this.dataset.rendered) return;
     this.dataset.rendered = 'true';
 
-    const current = currentPathMatcher();
-
-    const navItems = NAV_LINKS.map(l =>
-      `<li><a href="${l.href}"${current(l.href)} data-i18n="${l.key}">${l.label}</a></li>`
-    ).join('');
-
-    const privacyItems = PRIVACY_LINKS.map(l =>
-      `<li><a href="${l.href}" target="_blank" rel="noopener">${l.label}</a></li>`
-    ).join('');
-
-    const mobileItems =
-      NAV_LINKS.map(l => `<a href="${l.href}"${current(l.href)} data-i18n="${l.key}">${l.label}</a>`).join('') +
-      `<span class="topnav-mobile-label" data-i18n="nav.privacy">Privacy Policies</span>` +
-      PRIVACY_LINKS.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('');
-
+    const [, ...links] = NAV_LINKS;   // Home is the logo
     this.innerHTML = `
-      <header class="topnav" role="banner">
-        <div class="topnav-inner">
-          <a class="topnav-logo" href="/">
-            <img src="/assets/Bearvil-logo-transparent.png" alt="" aria-hidden="true" />
-            <span>Bearvil</span>
-          </a>
-          <ul class="topnav-links" role="list">
-            ${navItems}
-            <li class="topnav-has-sub">
-              <button class="topnav-sub-toggle" id="topnav-privacy-toggle" aria-expanded="false" aria-controls="topnav-privacy">
-                <span data-i18n="nav.privacy">Privacy Policies</span> ${CHEVRON}
+      <a class="skip" href="#content" data-i18n="nav.skip">Skip to content</a>
+      <header class="topnav">
+        <div class="topnav__inner">
+          ${BRAND}
+          <nav class="topnav__links" id="topnav-menu" aria-label="Main" data-i18n-attr="aria-label:nav.main">
+            ${links.map(l => navLink(l, l.href === '/contact' ? 'topnav__contact' : '')).join('')}
+            <div class="drop">
+              <button type="button" class="drop__btn" aria-expanded="false" aria-controls="topnav-privacy">
+                <span data-i18n="nav.privacy">Privacy policies</span>${CHEVRON}
               </button>
-              <ul class="topnav-sub" id="topnav-privacy">${privacyItems}</ul>
-            </li>
-          </ul>
-          <div class="topnav-actions">
-            <lang-switch></lang-switch>
-            <button class="theme-toggle" type="button">${THEME_ICONS}</button>
-            <button class="topnav-burger" id="topnav-burger" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" aria-expanded="false" aria-controls="topnav-mobile">
-              <span></span><span></span><span></span>
-            </button>
+              <div class="drop__menu" id="topnav-privacy">${PROJECTS.map(policyLink).join('')}</div>
+            </div>
+          </nav>
+          <div class="topnav__tools">
+            <lang-switch class="drop drop--end"></lang-switch>
+            <button type="button" class="tool theme-toggle">${THEME_ICONS}</button>
+            <a class="btn btn--glass btn--sm topnav__cta" href="/contact" data-i18n="common.getInTouch">Get in touch</a>
+            <button type="button" class="tool burger" aria-label="Menu" data-i18n-attr="aria-label:nav.menu"
+                    aria-expanded="false" aria-controls="topnav-menu">${BURGER}</button>
           </div>
         </div>
-      </header>
-      <!-- Kept OUTSIDE the frosted .topnav header: an ancestor with
-           backdrop-filter becomes the containing block for position:fixed
-           descendants, which would clip this fullscreen menu to the bar. -->
-      <nav class="topnav-mobile" id="topnav-mobile" aria-label="Mobile navigation" aria-hidden="true">
-        ${mobileItems}
-      </nav>
-    `;
+      </header>`;
 
-    const header   = this.querySelector('.topnav');
-    const burger    = this.querySelector('#topnav-burger');
-    const mobile    = this.querySelector('#topnav-mobile');
-    const subWrap   = this.querySelector('.topnav-has-sub');
-    const subToggle = this.querySelector('#topnav-privacy-toggle');
-    const themeBtn  = this.querySelector('.theme-toggle');
+    const header = this.querySelector('.topnav');
+    const burger = this.querySelector('.burger');
+    const themeBtn = this.querySelector('.theme-toggle');
 
     // Light/dark toggle — the initial theme was already set by theme.js.
     syncThemeToggle(themeBtn);
-    themeBtn.addEventListener('click', () => {
-      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
-    });
+    themeBtn.addEventListener('click', () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true));
 
-    // Translucent/condensed bar once the page is scrolled.
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+    // Frosted bar once the page is scrolled.
+    const onScroll = () => header.classList.toggle('is-on', window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Privacy dropdown — click/keyboard toggle (hover/focus handled in CSS).
-    const closeSub = () => {
-      subWrap.classList.remove('open');
-      subToggle.setAttribute('aria-expanded', 'false');
-    };
-    subToggle.addEventListener('click', () => {
-      const open = subWrap.classList.toggle('open');
-      subToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', e => { if (!subWrap.contains(e.target)) closeSub(); });
+    bindDropdown(this.querySelector('.topnav__links .drop'));
 
-    // Fullscreen mobile menu.
-    const closeMobile = returnFocus => {
-      if (!burger.classList.contains('open')) return;
-      burger.classList.remove('open');
-      mobile.classList.remove('open');
-      mobile.setAttribute('aria-hidden', 'true');
-      burger.setAttribute('aria-expanded', 'false');
-      if (returnFocus) burger.focus();
-    };
-    burger.addEventListener('click', () => {
-      const open = burger.classList.toggle('open');
-      mobile.classList.toggle('open', open);
-      mobile.setAttribute('aria-hidden', open ? 'false' : 'true');
+    // Fullscreen menu on small screens. The page behind it is inert.
+    const setMenu = open => {
+      header.classList.toggle('is-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMobile(false)));
-
+      document.body.style.overflow = open ? 'hidden' : '';
+      document.querySelectorAll('main, site-footer').forEach(el => { el.inert = open; });
+    };
+    const isOpen = () => header.classList.contains('is-open');
+    burger.addEventListener('click', () => setMenu(!isOpen()));
+    this.querySelectorAll('.topnav__links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    // There the privacy links are always open and their button is only a label.
+    const wide = window.matchMedia('(min-width: 900px)');
+    const onWidth = () => { setMenu(false); this.querySelector('.topnav__links .drop__btn').disabled = !wide.matches; };
+    wide.addEventListener('change', onWidth);
+    onWidth();
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeSub(); closeMobile(true); }
+      if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
     });
   }
 }
-customElements.define('top-nav', TopNav);
 
 /* ------------------------------------------------------------------ *
- *  <site-footer> — slim footer bar: brand lockup, the same nav +
- *  privacy links as <top-nav>, an email link, and a dynamic copyright
- *  year. Reuses NAV_LINKS / PRIVACY_LINKS so links live in one place.
+ *  <mail-card> — the contact page and the footer share it, so contact
+ *  looks and works the same everywhere. Put a plain mailto link inside
+ *  as the no-JavaScript fallback.
  * ------------------------------------------------------------------ */
-const FOOTER_EMAIL = 'bearvil.info@gmail.com';
+class MailCard extends HTMLElement {
+  connectedCallback() {
+    if (this.dataset.rendered) return;
+    this.dataset.rendered = 'true';
+    this.innerHTML = `
+      <div class="card card--glass card--mail" data-lit>
+        <a class="mail" data-copy-email href="mailto:${EMAIL}">
+          <span class="mail__a">${EMAIL}</span>
+          <span class="mail__h" role="status" data-copy-hint data-copied-label="Copied to clipboard"
+                data-i18n="contact.hint" data-i18n-attr="data-copied-label:contact.copied">Click to copy</span>
+        </a>
+      </div>`;
+  }
+}
 
+/* ------------------------------------------------------------------ *
+ *  <site-footer>
+ * ------------------------------------------------------------------ */
 class SiteFooter extends HTMLElement {
   connectedCallback() {
     if (this.dataset.rendered) return;
     this.dataset.rendered = 'true';
 
-    const current = currentPathMatcher();
-    const year = new Date().getFullYear();
-
-    const navItems = NAV_LINKS.map(l =>
-      `<a href="${l.href}"${current(l.href)} data-i18n="${l.key}">${l.label}</a>`
-    ).join('');
-
-    const privacyItems = PRIVACY_LINKS.map(l =>
-      `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`
-    ).join('');
-
+    const compact = this.hasAttribute('compact');
+    if (compact) this.classList.add('site-footer--compact');
     this.innerHTML = `
-      <footer class="site-footer" role="contentinfo">
-        <div class="site-footer-inner">
-          <a class="site-footer-brand" href="/">
-            <img src="/assets/Bearvil-logo-transparent.png" alt="" aria-hidden="true" />
-            <span>Bearvil</span>
-          </a>
-          <nav class="site-footer-links" aria-label="Footer">
-            ${navItems}
-            <span class="site-footer-sep" aria-hidden="true"></span>
-            ${privacyItems}
-            <span class="site-footer-sep" aria-hidden="true"></span>
-            <a href="mailto:${FOOTER_EMAIL}">${FOOTER_EMAIL}</a>
-          </nav>
+      <footer class="site-footer">
+        <svg class="globe" data-globe="south" aria-hidden="true"></svg>
+        <div class="wrap site-footer__inner">
+          <canvas class="site-footer__bear" aria-hidden="true"></canvas>
+          ${compact ? '' : `<div class="site-footer__cta">
+            <h2 data-split data-i18n="footer.title">Questions, feedback, <span>a bug?</span></h2>
+            <p class="intro" data-i18n="common.readByBuilder">Every message is read by the person who builds the apps.</p>
+            <mail-card></mail-card>
+          </div>`}
+          <div class="site-footer__glass">
+            <div class="site-footer__brand">${BRAND}
+              <p data-i18n="footer.tagline">Calm, private software from an independent studio of one.</p>
+            </div>
+            <nav aria-labelledby="footer-explore">
+              <h3 id="footer-explore" data-i18n="footer.explore">Explore</h3>
+              <div class="big">${NAV_LINKS.map(l => navLink(l)).join('')}</div>
+            </nav>
+            <nav aria-labelledby="footer-projects">
+              <h3 id="footer-projects" data-i18n="nav.work">Projects</h3>
+              ${PROJECTS.map(p => `<a href="${p.href}">${p.name}</a>`).join('')}
+            </nav>
+            <nav aria-labelledby="footer-privacy">
+              <h3 id="footer-privacy" data-i18n="nav.privacy">Privacy policies</h3>
+              ${PROJECTS.map(policyLink).join('')}
+            </nav>
+            <small>&copy; ${new Date().getFullYear()} Bearvil</small>
+          </div>
         </div>
-        <div class="site-footer-bottom">
-          <small>&copy; ${year} Bearvil</small>
-        </div>
-      </footer>
-    `;
+      </footer>`;
   }
 }
-customElements.define('site-footer', SiteFooter);
 
 /* ------------------------------------------------------------------ *
  *  Theme — light/dark. theme.js (loaded in <head>) sets the initial
@@ -229,7 +231,7 @@ function storedTheme() {
 
 function applyTheme(theme, persist) {
   const root = document.documentElement;
-  // Suppress colour transitions for one frame so the whole page swaps at once.
+  // Suppress color transitions for one frame so the whole page swaps at once.
   root.classList.add('theme-switching');
   root.setAttribute('data-theme', theme);
   if (persist) {
@@ -259,145 +261,43 @@ function syncThemeColor() {
 
 function initTheme() {
   syncThemeColor();
-  if (!window.matchMedia) return;
+  window.addEventListener('load', syncThemeColor);   // Safari runs this before the CSS is in
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
     if (storedTheme() !== 'light' && storedTheme() !== 'dark') applyTheme(e.matches ? 'dark' : 'light', false);
   });
 }
 
 /* ------------------------------------------------------------------ *
- *  <main-background> — a single flat, subtle color, used on every page
- *  except Home.
+ *  Email copy-to-clipboard — any <a data-copy-email href="mailto:…">.
+ *  On success the nearest [data-copy-hint] shows its data-copied-label
+ *  for a moment; without the Clipboard API the mailto link just works.
  * ------------------------------------------------------------------ */
-class MainBackground extends HTMLElement {
-  connectedCallback() {
-    if (this.dataset.rendered) return;
-    this.dataset.rendered = 'true';
-    this.setAttribute('aria-hidden', 'true');
-
-    const bg = document.createElement('div');
-    bg.className = 'main-bg';
-    this.appendChild(bg);
-  }
-}
-customElements.define('main-background', MainBackground);
-
-/* ------------------------------------------------------------------ *
- *  <home-background> — animated wave sky behind the Home hero. Three
- *  masked wave layers drift horizontally at different speeds/opacities
- *  over a theme-aware gradient — plain CSS animation, no canvas/WebGL.
- * ------------------------------------------------------------------ */
-const HOME_BG_WAVE_LAYERS = [
-  { cls: 'home-bg__wave--back',  spd: '26s' },
-  { cls: 'home-bg__wave--mid',   spd: '18s' },
-  { cls: 'home-bg__wave--front', spd: '12s' },
-];
-
-class HomeBackground extends HTMLElement {
-  connectedCallback() {
-    if (this.dataset.rendered) return;
-    this.dataset.rendered = 'true';
-    this.setAttribute('aria-hidden', 'true');
-
-    const bg = document.createElement('div');
-    bg.className = 'home-bg';
-
-    HOME_BG_WAVE_LAYERS.forEach(w => {
-      const el = document.createElement('div');
-      el.className = `home-bg__wave ${w.cls}`;
-      el.style.setProperty('--spd', w.spd);
-      bg.appendChild(el);
-    });
-
-    this.appendChild(bg);
-  }
-}
-customElements.define('home-background', HomeBackground);
-
-/* ------------------------------------------------------------------ *
- *  Email copy-to-clipboard — any <a data-copy-email href="mailto:...">
- *  On success it gives feedback for 1.8s in one of two opt-in ways and
- *  then reverts; falls back to mailto when the Clipboard API is absent:
- *    • .copied-toast  — a pill near the link is shown (index page).
- *    • [data-copy-hint] — the nearest hint's text is swapped to its
- *      data-copied-label and gets .is-copied (contact page).
- * ------------------------------------------------------------------ */
-const COPY_FEEDBACK_MS = 1800;
+const COPY_FEEDBACK_MS = 2400;
 
 function initEmailCopy() {
   document.querySelectorAll('a[data-copy-email]').forEach(link => {
-    const address = (link.getAttribute('href') || '').replace(/^mailto:/, '');
-    if (!address) return;
     link.addEventListener('click', e => {
       if (!navigator.clipboard || !window.isSecureContext) return; // let mailto work
       e.preventDefault();
-      navigator.clipboard.writeText(address).then(() => {
-        showCopyFeedback(link);
-      }).catch(() => {
-        window.location.href = 'mailto:' + address;
-      });
+      navigator.clipboard.writeText(link.getAttribute('href').replace(/^mailto:/, ''))
+        .then(() => showCopyFeedback(link))
+        .catch(() => { window.location.href = link.href; });
     });
   });
 }
 
-/* Reveal the feedback for COPY_FEEDBACK_MS, then revert. A timer stored on
-   each element lets repeat clicks restart the countdown instead of stacking. */
 function showCopyFeedback(link) {
-  const near = sel => link.querySelector(sel) ||
-                      (link.parentElement && link.parentElement.querySelector(sel));
-
-  const toast = near('.copied-toast');
-  if (toast) {
-    toast.classList.add('show');
-    clearTimeout(toast._copyTimer);
-    toast._copyTimer = setTimeout(() => toast.classList.remove('show'), COPY_FEEDBACK_MS);
-  }
-
-  const hint = near('[data-copy-hint]');
-  if (hint) {
-    if (hint.dataset.idleLabel == null) hint.dataset.idleLabel = hint.textContent;
-    hint.textContent = hint.dataset.copiedLabel || 'Copied to clipboard';
-    hint.classList.add('is-copied');
-    clearTimeout(hint._copyTimer);
-    hint._copyTimer = setTimeout(() => {
-      hint.textContent = hint.dataset.idleLabel;
-      hint.classList.remove('is-copied');
-    }, COPY_FEEDBACK_MS);
-  }
+  const hint = link.querySelector('[data-copy-hint]') || link.parentElement.querySelector('[data-copy-hint]');
+  if (!hint) return;
+  // Repeat clicks restart the countdown and must not store the "copied" text as the idle one.
+  if (!hint._copyTimer) hint._idleLabel = hint.textContent;
+  hint.textContent = hint.dataset.copiedLabel;
+  clearTimeout(hint._copyTimer);
+  hint._copyTimer = setTimeout(() => { hint._copyTimer = 0; hint.textContent = hint._idleLabel; }, COPY_FEEDBACK_MS);
 }
 
-/* ------------------------------------------------------------------ *
- *  Font-gated reveal — any element with data-font-reveal starts at
- *  opacity:0 (set in page CSS) and fades in once the display font is
- *  ready. Pair with <noscript> fallback that forces opacity:1.
- * ------------------------------------------------------------------ */
-function initFontReveal() {
-  const el = document.querySelector('[data-font-reveal]');
-  if (!el) return;
-  let revealed = false;
-  const reveal = () => {
-    if (revealed) return;
-    revealed = true;
-    el.style.animation = 'fadeInUp 2.8s cubic-bezier(0.16,1,0.3,1) forwards';
-  };
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('800 1em "Inter"').then(() => {
-      requestAnimationFrame(() => requestAnimationFrame(reveal));
-    }).catch(() => setTimeout(reveal, 800));
-  } else {
-    setTimeout(reveal, 400); // no Font Loading API — reveal shortly
-  }
-  setTimeout(reveal, 2000); // hard fallback
-}
-
-function init() {
-  initTheme();
-  initEmailCopy();
-  initFontReveal();
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+customElements.define('top-nav', TopNav);
+customElements.define('mail-card', MailCard);
+customElements.define('site-footer', SiteFooter);
+initTheme();
+initEmailCopy();   // deferred script: the page and the elements above are in place

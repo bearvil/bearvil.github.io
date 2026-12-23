@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bearvil.github.io/assets/og-image.png" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fbf9f4" />
+  <meta name="theme-color" content="#fbfcfa" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
 
   <!-- Theme + language: set <html data-theme> / <html lang> before first paint (sync, first) -->
@@ -33,7 +33,7 @@
   <!-- Fonts: preconnect + non-blocking stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" />
 
   <!-- Styles: tokens first (single source of truth), then layers -->
   <link rel="stylesheet" href="/assets/css/tokens.css" />
@@ -41,125 +41,183 @@
   <link rel="stylesheet" href="/assets/css/components.css" />
   <link rel="stylesheet" href="/assets/css/ui.css" />
   <link rel="stylesheet" href="/assets/css/patterns.css" />
+  <link rel="stylesheet" href="/assets/css/demos.css" />
   <link rel="stylesheet" href="/assets/css/index.css" />
 
-  <!-- Shared components: <top-nav>, <home-background>, email copy, font reveal -->
+  <!-- Shared components (<top-nav>, <mail-card>, <site-footer>), translations, motion -->
   <script src="/assets/components.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
-
-  <!-- If JS is disabled, show content immediately -->
-  <noscript><style>.page-sections { opacity: 1; }</style></noscript>
+  <script src="/assets/page.js" type="module"></script>
+  <script src="/assets/home.js" type="module"></script>
 </head>
 <body>
 
   <top-nav></top-nav>
-  <home-background></home-background>
 
-  <main class="page-sections home" id="content" data-font-reveal>
-
-    <!-- Hero -->
-    <header class="hero">
-      <img src="/assets/Bearvil-logo-transparent.png" alt="" class="hero__logo" width="112" height="112" />
-      <p class="section-head__eyebrow" data-i18n="home.eyebrow">Bearvil · Independent software studio</p>
-      <h1 class="hero__title" data-i18n="home.title">Calm, private software that <em>respects</em> your&nbsp;time.</h1>
-      <p class="hero__sub" data-i18n="home.sub">No accounts, no ads, no tracking — just focused apps and tools that do one thing well and keep your data on your device.</p>
-      <div class="btn-row hero__actions">
-        <a class="btn btn--accent btn--lg" href="/work" data-i18n="common.seeApps">See our work <span aria-hidden="true">→</span></a>
-        <a class="btn btn--secondary btn--lg" href="/contact" data-i18n="common.getInTouch">Get in touch</a>
-      </div>
-    </header>
-
-    <!-- Projects -->
-    <section class="stack" aria-labelledby="home-projects">
-      <header class="section-head">
-        <p class="section-head__eyebrow" data-i18n="home.appsEyebrow">What we build</p>
-        <h2 class="section-head__title" id="home-projects" data-i18n="home.appsTitle">Our apps and <em>tools</em></h2>
-      </header>
-      <div class="card-grid">
-        <a class="card card--interactive card--link app-tile" href="/work#frend-ai">
-          <div class="app-id">
-            <img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="56" height="56" />
-            <div>
-              <h3 class="app-id__name">Frend AI</h3>
-              <p class="app-id__meta" data-i18n="app.frend.meta">AI chat · Bring your own key</p>
-            </div>
+  <main id="content" tabindex="-1">
+    <div class="rails" aria-hidden="true"><i class="rails__sun"></i></div>
+    <!-- Hero: the scene is drawn by assets/bear/hero.js -->
+    <section class="hero">
+      <canvas class="hero__scene" aria-hidden="true"></canvas>
+      <img class="hero__still" src="/assets/bear-line.svg" alt="" width="420" height="353">
+      <div class="wrap">
+        <div class="hero__text">
+          <h1 data-split data-i18n="home.title">Calm, private software <span>that respects your&nbsp;time.</span></h1>
+          <p data-rise data-i18n="home.sub">No accounts, no ads, no tracking. Just focused apps and tools that do one thing well and keep your data on your device.</p>
+          <div class="row" data-rise>
+            <a class="btn btn--main" href="/work"><span data-i18n="common.seeAppsPlain">See our work</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+            <a class="btn btn--glass" href="/contact" data-i18n="common.getInTouch">Get in touch</a>
           </div>
-          <p class="app-tile__body" data-i18n="home.frendBody">The top AI models in one calm app, using your own API keys — no account, no middleman server.</p>
-          <span class="app-tile__more" data-i18n="common.learnMore">Learn more <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card--interactive card--link app-tile" href="/work#touchy-fingies">
-          <div class="app-id">
-            <img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="56" height="56" />
-            <div>
-              <h3 class="app-id__name">Touchy Fingies</h3>
-              <p class="app-id__meta" data-i18n="app.touchy.meta">Babies &amp; toddlers · Sensory play</p>
-            </div>
-          </div>
-          <p class="app-tile__body" data-i18n="home.touchyBody">A tap-and-giggle toy for tiny hands. Fully offline — no internet access, no ads, no tracking.</p>
-          <span class="app-tile__more" data-i18n="common.learnMore">Learn more <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card--interactive card--link app-tile" href="/work#dicty">
-          <div class="app-id">
-            <img class="app-icon" src="/assets/apps/dicty.png" alt="" width="56" height="56" />
-            <div>
-              <h3 class="app-id__name">Dicty</h3>
-              <p class="app-id__meta" data-i18n="app.dicty.meta">Dictionary · Vocabulary &amp; glossaries</p>
-            </div>
-          </div>
-          <p class="app-tile__body" data-i18n="home.dictyBody">Your words, your dictionary. Learn languages or build your own glossaries — private, offline, on your device.</p>
-          <span class="app-tile__more" data-i18n="common.learnMore">Learn more <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card--interactive card--link app-tile" href="/work#bookmark-tab-title">
-          <div class="app-id">
-            <img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="56" height="56" />
-            <div>
-              <h3 class="app-id__name">Bookmark-Tab Title</h3>
-              <p class="app-id__meta" data-i18n="app.btt.meta">Tabs · Bookmark names as tab titles</p>
-            </div>
-          </div>
-          <p class="app-tile__body" data-i18n="home.bttBody">Your bookmark names as tab titles in Chrome, Edge and other Chromium browsers. Runs locally, with no network requests.</p>
-          <span class="app-tile__more" data-i18n="common.learnMore">Learn more <span aria-hidden="true">→</span></span>
-        </a>
+        </div>
       </div>
     </section>
 
-    <!-- Principles -->
-    <section class="stack" aria-labelledby="home-principles">
-      <header class="section-head">
-        <p class="section-head__eyebrow" data-i18n="home.principlesEyebrow">How we build</p>
-        <h2 class="section-head__title" id="home-principles" data-i18n="home.principlesTitle">Principles we don't <em>bend</em> on</h2>
-      </header>
-      <div class="card-grid card-grid--3">
-        <article class="card">
-          <span class="card__index">01</span>
-          <h3 class="card__title" data-i18n="home.p1.title">Private by design</h3>
-          <p class="card__body" data-i18n="home.p1.body">No accounts, no analytics SDKs, no ad networks. Your data stays on your device.</p>
-        </article>
-        <article class="card">
-          <span class="card__index">02</span>
-          <h3 class="card__title" data-i18n="home.p2.title">Calm by default</h3>
-          <p class="card__body" data-i18n="home.p2.body">No attention-begging notifications or engagement tricks. Open it, use it, put it down.</p>
-        </article>
-        <article class="card">
-          <span class="card__index">03</span>
-          <h3 class="card__title" data-i18n="home.p3.title">No dark patterns</h3>
-          <p class="card__body" data-i18n="home.p3.body">No fake urgency, no confusing flows, no guilt-tripping copy. Ever.</p>
-        </article>
+    <!-- Projects: a working piece of each one (assets/demos.js) -->
+    <section class="wrap" aria-labelledby="home-apps">
+      <div class="head">
+        <h2 id="home-apps" data-split data-i18n="home.appsTitle">Our apps and tools. <span>Try a piece of each one right here.</span></h2>
+        <a class="btn btn--glass" href="/work" data-i18n="work.indexLabel">All projects</a>
       </div>
-      <p><a class="btn btn--link" href="/about" data-i18n="home.more">More about the studio <span aria-hidden="true">→</span></a></p>
+      <div class="work line">
+        <div class="work__side">
+          <nav aria-label="Projects" data-i18n-attr="aria-label:nav.work">
+            <ol class="spy">
+              <li><a href="#try-frend"><img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="30" height="30">Frend AI</a></li>
+              <li><a href="#try-touchy"><img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="30" height="30">Touchy Fingies</a></li>
+              <li><a href="#try-dicty"><img class="app-icon" src="/assets/apps/dicty.png" alt="" width="30" height="30">Dicty</a></li>
+              <li><a href="#try-btt"><img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="30" height="30">Bookmark-Tab Title</a></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="work__list">
+          <article class="work__item" id="try-frend">
+            <div class="work__say">
+              <p class="who"><img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="44" height="44"><span>Frend AI</span></p>
+              <h3 data-i18n="home.frendBody">The top AI models in one calm app. Your own API keys, no account and no middleman server.</h3>
+              <div class="row">
+                <a class="more" href="/work#frend-ai"><span><span data-i18n="common.moreAbout">More about</span> Frend AI</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
+                <span class="state" data-i18n="common.comingSoon">Coming soon to Google Play</span>
+              </div>
+            </div>
+            <div class="stage hue-frend" data-demo="frend"><img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="136" height="136" loading="lazy"></div>
+          </article>
+
+          <article class="work__item" id="try-touchy">
+            <div class="work__say">
+              <p class="who"><img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="44" height="44"><span>Touchy Fingies</span></p>
+              <h3 data-i18n="home.touchyBody">A tap-and-giggle toy for tiny hands. Every touch bursts into shapes, letters and sound, fully offline.</h3>
+              <div class="row">
+                <a class="more" href="/work#touchy-fingies"><span><span data-i18n="common.moreAbout">More about</span> Touchy Fingies</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
+                <span class="state" data-i18n="common.comingSoon">Coming soon to Google Play</span>
+              </div>
+            </div>
+            <div class="stage hue-touchy" data-demo="touchy"><img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="136" height="136" loading="lazy"></div>
+          </article>
+
+          <article class="work__item" id="try-dicty">
+            <div class="work__say">
+              <p class="who"><img class="app-icon" src="/assets/apps/dicty.png" alt="" width="44" height="44"><span>Dicty</span></p>
+              <h3 data-i18n="home.dictyBody">Learn languages or build your own glossaries. Link words together, privately and offline.</h3>
+              <div class="row">
+                <a class="more" href="/work#dicty"><span><span data-i18n="common.moreAbout">More about</span> Dicty</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
+                <span class="state" data-i18n="common.comingSoon">Coming soon to Google Play</span>
+              </div>
+            </div>
+            <div class="stage hue-dicty" data-demo="dicty"><img class="app-icon" src="/assets/apps/dicty.png" alt="" width="136" height="136" loading="lazy"></div>
+          </article>
+
+          <article class="work__item" id="try-btt">
+            <div class="work__say">
+              <p class="who"><img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="44" height="44"><span>Bookmark-Tab Title</span></p>
+              <h3 data-i18n="home.bttBody">Your bookmark names as tab titles, in Chrome, Edge and other Chromium browsers.</h3>
+              <div class="row">
+                <a class="more" href="/work#bookmark-tab-title"><span><span data-i18n="common.moreAbout">More about</span> Bookmark-Tab Title</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></a>
+                <span class="state state--live" data-i18n="common.onChromeStore">Available in the Chrome Web Store</span>
+              </div>
+            </div>
+            <div class="stage hue-btt" data-demo="btt"><img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="136" height="136" loading="lazy"></div>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Closing CTA -->
-    <section class="cta-band" aria-labelledby="home-cta">
-      <div class="cta-band__text">
-        <h2 class="cta-band__title" id="home-cta" data-i18n="home.ctaTitle">Questions, feedback, a bug?</h2>
-        <p data-i18n="common.readByBuilder">Every message is read by the person who builds the apps.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--accent btn--lg" href="/contact" data-i18n="common.getInTouchArrow">Get in touch <span aria-hidden="true">→</span></a>
+    <!-- Comparison -->
+    <section class="wrap line glow" aria-labelledby="home-vs">
+      <div class="head head--mid"><h2 id="home-vs" data-split data-i18n="home.vsTitle">Private by default. <span>Nothing to switch off.</span></h2></div>
+      <div class="vs">
+        <div class="card card--glass" data-lit data-seen>
+          <div class="card__h"><h3 data-i18n="home.vsUs">Bearvil apps</h3><span class="tag" data-i18n="home.vsUsTag">All four of them</span></div>
+          <ul>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></i><span data-i18n="home.vs1">No account to create</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></i><span data-i18n="home.vs2">No ads, anywhere</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></i><span data-i18n="home.vs3">No analytics or trackers</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></i><span data-i18n="home.vs4">No Bearvil server in between</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></i><span data-i18n="home.vs5">No streaks, nudges or fake urgency</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg></i><span data-i18n="home.vs6">Does one thing and stays that way</span></li>
+          </ul>
+        </div>
+        <div class="vs__mid" aria-hidden="true"><span>vs</span></div>
+        <div class="card card--plain">
+          <div class="card__h"><h3 data-i18n="home.vsThem">Many free apps</h3><span class="tag tag--dim" data-i18n="home.vsThemTag">The usual deal</span></div>
+          <ul>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg></i><span data-i18n="home.vt1">Sign up before you can start</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg></i><span data-i18n="home.vt2">Ads between screens</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg></i><span data-i18n="home.vt3">Analytics running in the background</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg></i><span data-i18n="home.vt4">Your data on their servers</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg></i><span data-i18n="home.vt5">Reminders to keep you coming back</span></li>
+            <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6"/></svg></i><span data-i18n="home.vt6">Grows until it does everything</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
+    <!-- Network use -->
+    <section class="wrap line" aria-labelledby="home-sends">
+      <div class="head">
+        <h2 id="home-sends" data-split data-i18n="home.sendsTitle">What each app sends <span>over the network.</span></h2>
+        <p data-i18n="home.sendsSub">There is no Bearvil server behind any of them. This is the short version, and each privacy policy has the details.</p>
+      </div>
+      <dl class="cells cells--4 line">
+        <div class="cell cell--send">
+          <img class="app-icon" src="/assets/apps/frend-ai.png" alt="" width="44" height="44" loading="lazy">
+          <div><dt>Frend AI</dt><dd class="long" data-i18n="home.sendsFrend">Your messages and API key, straight to the AI provider you choose</dd></div>
+        </div>
+        <div class="cell cell--send">
+          <img class="app-icon" src="/assets/apps/touchy-fingies.png" alt="" width="44" height="44" loading="lazy">
+          <div><dt>Touchy Fingies</dt><dd data-i18n="home.nothing">Nothing</dd></div>
+        </div>
+        <div class="cell cell--send">
+          <img class="app-icon" src="/assets/apps/dicty.png" alt="" width="44" height="44" loading="lazy">
+          <div><dt>Dicty</dt><dd data-i18n="home.nothing">Nothing</dd></div>
+        </div>
+        <div class="cell cell--send">
+          <img class="app-icon" src="/assets/apps/bookmark-tab-title.png" alt="" width="44" height="44" loading="lazy">
+          <div><dt>Bookmark-Tab Title</dt><dd data-i18n="home.nothing">Nothing</dd></div>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Studio -->
+    <section class="wrap line split" aria-labelledby="home-studio">
+      <div class="split__l">
+        <h2 id="home-studio" data-split data-i18n="about.storyTitle">Built by one person, <span>on purpose.</span></h2>
+        <a class="btn btn--glass" href="/about" data-i18n="home.more">More about the studio</a>
+      </div>
+      <div class="split__r">
+        <p class="lead" data-i18n="home.lead">Bearvil started as a way to build the apps big studios wouldn't: calm, private and finished.</p>
+        <dl class="cells cells--2 line">
+          <div class="cell"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-2.5 6-2.5 9 0s6 2.5 9 0M3 15c3-2.5 6-2.5 9 0s6 2.5 9 0"/></svg></span>
+            <div><dt data-i18n="home.p2.title">Calm by default</dt>
+            <dd data-i18n="home.p2.body">No attention-begging notifications or engagement tricks. Open it, use it, put it down.</dd></div>
+          </div>
+          <div class="cell"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <div><dt data-i18n="home.p3.title">No dark patterns</dt>
+            <dd data-i18n="home.p3.body">No fake urgency, no confusing flows, no guilt-tripping copy. Ever.</dd></div>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
 
   <site-footer></site-footer>

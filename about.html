@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bearvil.github.io/assets/og-image.png" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fbf9f4" />
+  <meta name="theme-color" content="#fbfcfa" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
 
   <!-- Theme + language: set <html data-theme> / <html lang> before first paint (sync, first) -->
@@ -33,7 +33,7 @@
   <!-- Fonts: preconnect + non-blocking stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" />
 
   <!-- Styles: tokens first (single source of truth), then layers -->
   <link rel="stylesheet" href="/assets/css/tokens.css" />
@@ -42,101 +42,92 @@
   <link rel="stylesheet" href="/assets/css/ui.css" />
   <link rel="stylesheet" href="/assets/css/patterns.css" />
 
-  <!-- Shared components: <top-nav>, <main-background>, email copy, font reveal -->
+  <!-- Shared components (<top-nav>, <mail-card>, <site-footer>), translations, motion -->
   <script src="/assets/components.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
-
-  <!-- If JS is disabled, show content immediately -->
-  <noscript><style>.page-sections { opacity: 1; }</style></noscript>
+  <script src="/assets/page.js" type="module"></script>
 </head>
 <body>
 
   <top-nav></top-nav>
-  <main-background></main-background>
 
-  <main class="page-sections" id="content" data-font-reveal>
-
-    <!-- Intro -->
-    <header class="section-head section-head--center">
-      <p class="section-head__eyebrow" data-i18n="about.eyebrow">About</p>
-      <h1 class="section-head__title" data-i18n="about.title">The studio behind <em>Bearvil</em></h1>
-      <p class="section-head__sub" data-i18n="about.sub">An independent software studio of one. No investors, no growth hacks — just apps and tools worth keeping.</p>
+  <main id="content" tabindex="-1">
+    <div class="rails" aria-hidden="true"><i class="rails__sun"></i></div>
+    <header class="page-top">
+      <svg class="globe" data-globe aria-hidden="true"></svg>
+      <div class="wrap">
+        <h1 data-split data-i18n="about.title">The studio <span>behind Bearvil.</span></h1>
+        <p class="intro" data-rise data-i18n="about.sub">An independent software studio of one. No investors, no growth hacks, just apps and tools worth keeping.</p>
+      </div>
     </header>
 
     <!-- Story -->
-    <section class="split-section" aria-labelledby="about-story">
-      <div class="split-section__aside">
-        <p class="section-head__eyebrow" data-i18n="about.storyEyebrow">Our story</p>
-        <h2 class="feature-row__title" id="about-story" data-i18n="about.storyTitle">Built by <em>one person</em>, on purpose</h2>
-      </div>
-      <div class="split-section__main stack">
-        <p class="feature-row__desc" data-i18n="about.story1">Bearvil started as a way to build the apps big studios wouldn't: calm, private, and finished. No growth team, no A/B-tested dark patterns — just software that respects the person using it.</p>
-        <p class="feature-row__desc" data-i18n="about.story2">Every app ships small and gets better slowly. If a feature doesn't earn its place, it doesn't ship.</p>
-        <p class="feature-row__desc" data-i18n="about.story3">When this site says “we”, it means the studio: one developer doing the design, the code, the testing and every reply to your email.</p>
-      </div>
-    </section>
-
-    <!-- Values -->
-    <section class="stack" aria-labelledby="about-values">
-      <header class="section-head">
-        <p class="section-head__eyebrow" data-i18n="about.valuesEyebrow">What we believe</p>
-        <h2 class="feature-row__title" id="about-values" data-i18n="about.valuesTitle">Principles we don't <em>compromise</em> on</h2>
-      </header>
-      <div class="card-grid">
-        <article class="card card--soft">
-          <h3 class="card__title" data-i18n="about.v1.title">Calm by default</h3>
-          <p class="card__body" data-i18n="about.v1.body">No push notifications begging for attention. Apps should fit into your day, not hijack it.</p>
-        </article>
-        <article class="card card--soft">
-          <h3 class="card__title" data-i18n="about.v2.title">Privacy first</h3>
-          <p class="card__body" data-i18n="about.v2.body">Your data stays yours. No accounts, no trackers, no ad networks, no quietly-added analytics SDKs.</p>
-        </article>
-        <article class="card card--soft">
-          <h3 class="card__title" data-i18n="about.v3.title">No dark patterns</h3>
-          <p class="card__body" data-i18n="about.v3.body">No fake urgency, no confusing cancel flows, no guilt-tripping copy. Ever.</p>
-        </article>
-        <article class="card card--soft">
-          <h3 class="card__title" data-i18n="about.v4.title">Small and sustainable</h3>
-          <p class="card__body" data-i18n="about.v4.body">A handful of focused apps and tools, maintained for years — not a pile of abandoned experiments.</p>
-        </article>
+    <section class="wrap line split" aria-labelledby="about-story">
+      <div class="split__l"><h2 id="about-story" data-split data-i18n="about.storyTitle">Built by one person, <span>on purpose.</span></h2></div>
+      <div class="split__r">
+        <p class="lead" data-i18n="about.story1">Bearvil started as a way to build the apps big studios wouldn't: calm, private and finished. No growth team, no A/B-tested dark patterns, just software that respects the person using it.</p>
+        <div class="prose">
+          <p data-i18n="about.story2">Every app ships small and gets better slowly. If a feature doesn't earn its place, it doesn't ship.</p>
+          <p data-i18n="about.story3">When this site says “we”, it means the studio: one developer doing the design, the code, the testing and every reply to your email.</p>
+        </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="split-section" aria-labelledby="about-faq">
-      <div class="split-section__aside">
-        <p class="section-head__eyebrow" data-i18n="about.faqEyebrow">FAQ</p>
-        <h2 class="feature-row__title" id="about-faq" data-i18n="about.faqTitle">Questions, <em>answered</em></h2>
-        <p class="feature-row__desc" data-i18n="about.faqIntro">Can't find what you're looking for? Reach us at <a href="mailto:bearvil.info@gmail.com">bearvil.info@gmail.com</a>.</p>
-      </div>
-      <div class="split-section__main faq-list">
-        <details class="faq-item">
-          <summary class="faq-item__q"><span data-i18n="about.q1">Who's behind Bearvil?</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
-          <div class="faq-item__a" data-i18n="about.a1">Bearvil is an independent, one-person software studio. No agency and no outsourcing — every app and tool is designed, built and supported by the same person.</div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-item__q"><span data-i18n="about.q2">Do your apps use AI?</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
-          <div class="faq-item__a" data-i18n="about.a2">Frend AI is an AI chat app: it connects straight from your device to the AI provider you choose, with your own API key. There is no Bearvil server in between, and we never see your messages or keys. Touchy Fingies and Dicty have no AI and no internet access at all, and Bookmark-Tab Title makes no network requests.</div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-item__q"><span data-i18n="about.q3">Do you collect any of my data?</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
-          <div class="faq-item__a" data-i18n="about.a3">No. Bearvil runs no servers, accounts or analytics, so there is nothing for us to collect. Each app's privacy policy spells out exactly what stays on your device and what (if anything) leaves it.</div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-item__q"><span data-i18n="about.q4">When can I download your apps and tools?</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
-          <div class="faq-item__a" data-i18n="about.a4">Bookmark-Tab Title is available now in the Chrome Web Store. Frend AI, Touchy Fingies and Dicty are in final testing and coming soon to Google Play. See <a href="/work">our projects</a> for details.</div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-item__q"><span data-i18n="about.q5">Can I request a feature or report a bug?</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
-          <div class="faq-item__a" data-i18n="about.a5">Always. Email <a href="mailto:bearvil.info@gmail.com">bearvil.info@gmail.com</a> — every message is read, and a small studio can move fast on a good idea.</div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-item__q"><span data-i18n="about.q6">Where can I find your privacy policies?</span><span class="faq-item__icon" aria-hidden="true"></span></summary>
-          <div class="faq-item__a" data-i18n="about.a6">Here: <a href="/privacy-policies/frend-ai-pp" target="_blank" rel="noopener">Frend AI</a>, <a href="/privacy-policies/touchy-fingies-pp" target="_blank" rel="noopener">Touchy Fingies</a>, <a href="/privacy-policies/dicty-pp" target="_blank" rel="noopener">Dicty</a> and <a href="/privacy-policies/bookmark-tab-title-pp" target="_blank" rel="noopener">Bookmark-Tab Title</a>. They are also in the Privacy Policies menu at the top of every page.</div>
-        </details>
-      </div>
+    <!-- Principles -->
+    <section class="wrap line glow" aria-labelledby="about-values">
+      <div class="head head--mid"><h2 id="about-values" data-split data-i18n="about.valuesTitle">Four principles, <span>no compromises.</span></h2></div>
+      <dl class="cells cells--4 lit">
+        <div class="cell" data-lit><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-2.5 6-2.5 9 0s6 2.5 9 0M3 15c3-2.5 6-2.5 9 0s6 2.5 9 0"/></svg></span>
+          <div><dt data-i18n="about.v1.title">Calm by default</dt>
+          <dd data-i18n="about.v1.body">No push notifications begging for attention. Apps should fit into your day, not hijack it.</dd></div>
+        </div>
+        <div class="cell" data-lit><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="3"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>
+          <div><dt data-i18n="about.v2.title">Privacy first</dt>
+          <dd data-i18n="about.v2.body">Your data stays yours. No accounts, no trackers, no ad networks, no quietly-added analytics SDKs.</dd></div>
+        </div>
+        <div class="cell" data-lit><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <div><dt data-i18n="about.v3.title">No dark patterns</dt>
+          <dd data-i18n="about.v3.body">No fake urgency, no confusing cancel flows, no guilt-tripping copy. Ever.</dd></div>
+        </div>
+        <div class="cell" data-lit><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 19.5 4.5 20 14 15 19 8.5 18.5M5 19c2-5 5-7.5 9-9"/></svg></span>
+          <div><dt data-i18n="about.v4.title">Small and sustainable</dt>
+          <dd data-i18n="about.v4.body">A handful of focused apps and tools, maintained for years. Not a pile of abandoned experiments.</dd></div>
+        </div>
+      </dl>
     </section>
 
+    <!-- FAQ: keep the id, the contact page links to it -->
+    <section class="wrap line split" id="about-faq" aria-labelledby="about-faq-title">
+      <div class="split__l"><h2 id="about-faq-title" data-split data-i18n="about.faqTitle">Questions, <span>answered.</span></h2></div>
+      <div class="split__r split__r--flush">
+        <div class="faq">
+          <details open>
+            <summary data-i18n="about.q1">Who's behind Bearvil?</summary>
+            <p data-i18n="about.a1">Bearvil is an independent, one-person software studio. No agency and no outsourcing: every app and tool is designed, built and supported by the same person.</p>
+          </details>
+          <details>
+            <summary data-i18n="about.q2">Do your apps use AI?</summary>
+            <p data-i18n="about.a2">Frend AI is an AI chat app: it connects straight from your device to the AI provider you choose, with your own API key. There is no Bearvil server in between, and we never see your messages or keys. Touchy Fingies and Dicty have no AI and no internet access at all, and Bookmark-Tab Title makes no network requests.</p>
+          </details>
+          <details>
+            <summary data-i18n="about.q3">Do you collect any of my data?</summary>
+            <p data-i18n="about.a3">No. Bearvil runs no servers, accounts or analytics, so there is nothing for us to collect. Each app's privacy policy spells out exactly what stays on your device and what (if anything) leaves it.</p>
+          </details>
+          <details>
+            <summary data-i18n="about.q4">When can I download your apps and tools?</summary>
+            <p data-i18n="about.a4">Bookmark-Tab Title is available now in the Chrome Web Store. Frend AI, Touchy Fingies and Dicty are in final testing and coming soon to Google Play. See <a href="/work">our projects</a> for details.</p>
+          </details>
+          <details>
+            <summary data-i18n="about.q5">Can I request a feature or report a bug?</summary>
+            <p data-i18n="about.a5">Always. Email <a href="mailto:bearvil.info@gmail.com">bearvil.info@gmail.com</a>. Every message is read, and a small studio can move fast on a good idea.</p>
+          </details>
+          <details>
+            <summary data-i18n="about.q6">Where can I find your privacy policies?</summary>
+            <p data-i18n="about.a6">Here: <a href="/privacy-policies/frend-ai-pp" target="_blank" rel="noopener">Frend AI</a>, <a href="/privacy-policies/touchy-fingies-pp" target="_blank" rel="noopener">Touchy Fingies</a>, <a href="/privacy-policies/dicty-pp" target="_blank" rel="noopener">Dicty</a> and <a href="/privacy-policies/bookmark-tab-title-pp" target="_blank" rel="noopener">Bookmark-Tab Title</a>. They are also in the Privacy policies menu at the top of every page.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <site-footer></site-footer>

@@ -6,7 +6,7 @@
      <script src="/assets/i18n/i18n.js" defer></script>
 
    Markup contract (English in the HTML is the source text):
-     <h1 data-i18n="home.title">Calm, private apps …</h1>        → innerHTML
+     <h1 data-i18n="home.title">Calm, private software …</h1>    → innerHTML
      <meta name="description" content="…"
            data-i18n-attr="content:home.metaDesc" />              → attribute(s),
                                                                      "attr:key;attr2:key2"
@@ -14,8 +14,10 @@
      window.BEARVIL_I18N.<lang> = { "home.title": "…", … }
    boot.js has already picked the language and started loading its file.
 
-   Exposes: bearvilT(key, fallback) for strings built in JS (components.js),
-   and the <lang-switch> element used inside <top-nav>.
+   Exposes: bearvilT(key, fallback) for strings built in JS (components.js,
+   demos.js), the "bearvil:translated" event on document after every pass
+   (page.js splits headings again, demos.js redraws), and the <lang-switch>
+   element used inside <top-nav>.
    ========================================================================= */
 'use strict';
 
@@ -24,7 +26,6 @@ const LANG_NAMES = {
   en: 'English', hr: 'Hrvatski', de: 'Deutsch', es: 'Español',
   it: 'Italiano', zh: '中文', ja: '日本語',
 };
-const GLOBE = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 
 function currentLang() {
   return document.documentElement.getAttribute('lang') || 'en';
@@ -68,6 +69,7 @@ function applyTranslations(lang, root = document) {
 
   // Strings built in JS by components.js.
   if (typeof syncThemeToggle === 'function') document.querySelectorAll('.theme-toggle').forEach(syncThemeToggle);
+  document.dispatchEvent(new CustomEvent('bearvil:translated'));
 }
 
 /* Switch language at runtime: load the dictionary if needed, apply, remember. */
@@ -87,50 +89,41 @@ function setLanguage(lang) {
 }
 
 /* ------------------------------------------------------------------ *
- *  <lang-switch> — compact globe + language-code button in the nav
- *  bar that opens a list of languages (native names). Click/keyboard
- *  toggle, Escape and outside-click close it.
+ *  <lang-switch> — the language code in the header; opens a list of
+ *  languages in their own names. Shares the dropdown behavior and
+ *  styles with the privacy menu (bindDropdown in components.js).
  * ------------------------------------------------------------------ */
 class LangSwitch extends HTMLElement {
   connectedCallback() {
     if (this.dataset.rendered) return;
     this.dataset.rendered = 'true';
 
-    const items = (window.BEARVIL_LANGS || Object.keys(LANG_NAMES)).map(code =>
-      `<li><button type="button" class="lang-switch__option" data-lang="${code}" lang="${code}">${LANG_NAMES[code]}</button></li>`
+    const options = (window.BEARVIL_LANGS || Object.keys(LANG_NAMES)).map(code =>
+      `<button type="button" data-lang="${code}" lang="${code}">${LANG_NAMES[code]}</button>`
     ).join('');
-
     this.innerHTML = `
-      <button type="button" class="lang-switch__toggle" aria-expanded="false" aria-controls="lang-switch-menu"
-              data-i18n-attr="aria-label:nav.language;title:nav.language" aria-label="Language" title="Language">
-        ${GLOBE}<span class="lang-switch__code"></span>
-      </button>
-      <ul class="lang-switch__menu" id="lang-switch-menu" role="list">${items}</ul>
-    `;
+      <button type="button" class="tool drop__btn" aria-expanded="false" aria-controls="lang-menu"></button>
+      <div class="drop__menu" id="lang-menu">${options}</div>`;
 
-    this.toggle = this.querySelector('.lang-switch__toggle');
-    const close = () => { this.classList.remove('open'); this.toggle.setAttribute('aria-expanded', 'false'); };
-
-    this.toggle.addEventListener('click', () => {
-      const open = this.classList.toggle('open');
-      this.toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    this.querySelectorAll('.lang-switch__option').forEach(btn =>
+    this.toggle = this.querySelector('.drop__btn');
+    const close = bindDropdown(this);
+    this.querySelectorAll('[data-lang]').forEach(btn =>
       btn.addEventListener('click', () => { setLanguage(btn.dataset.lang); close(); this.toggle.focus(); })
     );
-    document.addEventListener('click', e => { if (!this.contains(e.target)) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-
     this.sync();
   }
 
   /* Reflect the current language on the button and the list. */
   sync() {
     const lang = currentLang();
-    this.querySelector('.lang-switch__code').textContent = lang.toUpperCase();
-    this.querySelectorAll('.lang-switch__option').forEach(btn =>
-      btn.setAttribute('aria-current', btn.dataset.lang === lang ? 'true' : 'false')
-    );
+    const label = `${bearvilT('nav.language', 'Language')}: ${LANG_NAMES[lang]}`;
+    this.toggle.textContent = lang.toUpperCase();
+    this.toggle.setAttribute('aria-label', label);
+    this.toggle.setAttribute('title', label);
+    this.querySelectorAll('[data-lang]').forEach(btn => {
+      if (btn.dataset.lang === lang) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
   }
 }
 customElements.define('lang-switch', LangSwitch);
