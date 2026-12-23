@@ -3,11 +3,10 @@
    Markup and behavior: assets/demos.js. Link before the page stylesheet.
    ========================================================================= */
 
-/* DEVICES keep their own light or dark look in both themes. Without JavaScript
-   the stage shows the app icon that sits in the HTML. */
+/* DEVICES keep their own light or dark look in both themes. Until a
+   demo is drawn the stage shows the app icon that sits in the HTML. */
 .device-dark, .device-light { color: var(--device-text); }
 [data-demo] > .app-icon { width: 136px; height: auto; }
-.js [data-demo] > .app-icon { display: none; }
 .bezel { box-shadow: 0 0 0 9px var(--device-bezel), 0 0 0 10px var(--device-rim), var(--device-shadow); }
 
 /* demo: Frend AI */

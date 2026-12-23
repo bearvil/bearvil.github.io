@@ -1,7 +1,8 @@
 /* =========================================================================
    work.js — Projects page: starts the demos and stacks the panels.
    A panel taller than the window sticks by its bottom edge, so nothing is cut
-   off (--stick); a panel dims while the next one covers it (--dim).
+   off (--stick); a panel dims while the next one covers it (--dim). Keyboard
+   focus inside a covered panel scrolls back to it.
    ========================================================================= */
 import { calmMotion } from './bear/gl.js';
 import { initDemos } from './demos.js';
@@ -31,6 +32,13 @@ function dim() {
   });
 }
 function later() { if (!queued) { queued = true; requestAnimationFrame(dim); } }
+
+panels.slice(0, -1).forEach((panel, i) => panel.addEventListener('focusin', ({ target }) => {
+  if (!stacked.matches || !target.matches(':focus-visible')) return;
+  if (target.getBoundingClientRect().bottom <= panels[i + 1].getBoundingClientRect().top) return;
+  panel.previousElementSibling.scrollIntoView({ behavior: 'instant' });   // its .anchor
+  target.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+}));
 
 addEventListener('scroll', later, { passive: true });
 new ResizeObserver(stick).observe(document.body);

@@ -24,9 +24,8 @@
   root.setAttribute('data-theme', theme);
 
   root.classList.add('js');
-  if (!prefers('(prefers-reduced-motion: reduce)')) {
-    root.classList.add('anim');
-    // Never leave text hidden: if page.js has not started by then, show everything.
-    setTimeout(function () { if (!window.BEARVIL_PAGE) root.classList.remove('anim'); }, 4000);
-  }
+  if (!prefers('(prefers-reduced-motion: reduce)')) root.classList.add('anim');
+  // Never leave anything hidden: if page.js has not started by then, show the
+  // page as it is without JavaScript.
+  setTimeout(function () { if (!window.BEARVIL_PAGE) root.classList.remove('js', 'anim'); }, 4000);
 })();

@@ -115,7 +115,9 @@ export function startHero(canvas) {
     place.cols = wide ? 2 : 1;
     place.col = (f.width / place.cols / 2 / r.width) * asp;
     place.mid = ((Math.round((f.left + f.width / 2) * real) / real - r.left + 0.5) / r.width) * asp;
-    if (still.matches || frozen) frame(0);
+    /* resizing clears the canvas, so draw in the same turn */
+    cancelAnimationFrame(raf);
+    frame(performance.now());
   }
 
   let yaw = -0.3,
@@ -131,7 +133,7 @@ export function startHero(canvas) {
     raf = 0;
     if (!start) start = now;
     const gap = now - last,
-      dt = Math.min(50, gap) / 1000;
+      dt = Math.max(0, Math.min(50, gap)) / 1000;
     last = now;
     const t = (now - start) / 1000;
     /* slow device: first fewer pixels, then a still picture */

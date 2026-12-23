@@ -56,9 +56,14 @@ class PagesHandler(http.server.SimpleHTTPRequestHandler):
         super().send_error(code, message, explain)
 
 
+class PreviewServer(http.server.ThreadingHTTPServer):
+    # A page asks for many files at once; the default queue of 5 drops some.
+    request_queue_size = 128
+
+
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    with http.server.ThreadingHTTPServer(("", port), PagesHandler) as httpd:
+    with PreviewServer(("", port), PagesHandler) as httpd:
         print(f"Bearvil preview (GitHub Pages routing) -> http://localhost:{port}")
         try:
             httpd.serve_forever()

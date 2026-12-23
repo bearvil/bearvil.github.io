@@ -34,7 +34,7 @@ Light and dark theme · Seven languages · No tracking
 - **Click-to-copy email** that falls back to a regular `mailto:` link when the Clipboard API is unavailable.
 - **Social previews.** Open Graph and `summary_large_image` Twitter cards with a shared 1200×630 image on the public pages.
 - **Accessibility.** Keyboard-friendly navigation with visible focus styles and ARIA attributes; separate text and fill tokens keep contrast in both themes; `prefers-reduced-motion` turns the entrances off and the bear into a still picture; content is visible without JavaScript or WebGL.
-- **Performance.** Non-blocking font loading, a tiny synchronous theme script, explicit image dimensions, and a scene that draws only while visible and lowers its own resolution on slow devices.
+- **Performance.** Text shows at once in a system font until Nunito loads (`font-display: swap`), a tiny synchronous theme script, explicit image dimensions, and a scene that draws only while visible and lowers its own resolution on slow devices.
 - **Security.** A Content-Security-Policy meta tag (Google Fonts is the only external origin; `script-src 'self'`, no inline scripts), a strict referrer policy and no third-party scripts.
 
 ## Pages

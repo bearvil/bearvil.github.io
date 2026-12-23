@@ -59,8 +59,8 @@ While swapping, `applyTheme` adds `.theme-switching` to `<html>` for two animati
 frames. A rule in `base.css` disables all transitions under it, so every surface
 changes color at once.
 
-The hero and the footer bear watch `data-theme` and read their colors from the tokens
-again. In the hero the toggle also lowers the sun.
+The hero watches `data-theme`: it blends from the day to the night colors and lowers
+the sun. The footer is a sea at dusk in both themes, so its bear does not change.
 
 The toggle has no "reset to system" option. To follow the system setting again,
 remove the `bearvil-theme` key from the browser's local storage.

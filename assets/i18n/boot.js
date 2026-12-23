@@ -39,7 +39,10 @@
 
   root.classList.add('i18n-pending');
   var reveal = function () { root.classList.remove('i18n-pending'); };
-  setTimeout(reveal, 2500);   // never leave the page hidden
+  setTimeout(function () {   // never leave the page hidden, nor its headings
+    if (root.classList.contains('i18n-pending')) root.classList.remove('anim');
+    reveal();
+  }, 2500);
 
   window.BEARVIL_I18N_READY = new Promise(function (resolve) {
     var s = document.createElement('script');

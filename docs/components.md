@@ -164,7 +164,8 @@ The logo line as a 3D tube, drawn with plain WebGL2.
 | `hero.js` | The Home hero: sky, sun, sea with reflection, beach. |
 | `footer.js` | The bear behind the footer panel. |
 
-- Colors come from the tokens, so the bear follows `tokens.css` and the theme.
+- Colors come from the tokens, so the bear follows `tokens.css`; in the hero it also
+  follows the theme.
 - It draws only while visible. A slow device gets fewer pixels first, then a still
   picture; reduced motion always gets a still picture.
 - Without WebGL2 (or if the context is lost) `html.no-gl` shows

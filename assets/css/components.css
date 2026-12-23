@@ -17,13 +17,17 @@
 /* HEADER — <top-nav>: transparent over the hero, frosted once scrolled. */
 .topnav {
   position: fixed; inset: 0 0 auto; z-index: var(--z-topnav); border-bottom: 1px solid transparent;
-  transition: background-color 0.35s, border-color 0.35s, backdrop-filter 0.35s;
+  transition: border-color 0.35s;
 }
-.topnav.is-on {
-  background: var(--color-frost); border-color: var(--color-line);
+.topnav.is-on { border-color: var(--color-line); }
+/* The frost is a layer of its own: a filter on .topnav would size the fixed menu. */
+.topnav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.35s;
+  background: var(--color-frost);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
 }
+.topnav.is-on::before { opacity: 1; }
 .topnav__inner {
   width: var(--frame); margin-inline: var(--frame-edge, auto) auto; height: var(--topnav-h);
   padding-inline: var(--gutter); display: flex; align-items: center; gap: 2.25rem;
@@ -124,7 +128,7 @@ mail-card { display: block; }
 }
 .site-footer__brand p { margin-top: 1rem; max-width: 18rem; color: var(--color-text-muted); }
 .site-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-.site-footer nav h3 {
+.site-footer__h {
   font-size: 0.95rem; font-weight: var(--font-weight-semibold); letter-spacing: 0; color: var(--color-text-muted);
   margin-bottom: 0.45rem;
 }
@@ -168,10 +172,8 @@ mail-card { display: block; }
     overflow: auto;
   }
   .topnav.is-open .topnav__links { visibility: visible; opacity: 1; }
-  .topnav.is-open {
-    backdrop-filter: none; -webkit-backdrop-filter: none; background: none;
-    border-color: transparent;
-  }
+  .topnav.is-open { border-color: transparent; }
+  .topnav.is-open::before { opacity: 0; }
   .topnav__links > a, .topnav__links > a[aria-current] {
     font-size: 1.9rem; font-weight: var(--font-weight-heading); letter-spacing: -0.02em; padding: 0.75rem 0;
     border-radius: 0; background: none; box-shadow: none;

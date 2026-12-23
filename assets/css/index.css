@@ -31,6 +31,7 @@
 
 /* WORK — the list on the left follows the scroll, its dots sit on the line. */
 .work { display: grid; grid-template-columns: 1fr 3fr; }
+.work__item:focus { outline: 0; }   /* focused by the list, not by Tab */
 
 .work__side nav {
   position: sticky; top: calc(var(--topnav-h) + clamp(2rem, 9vh, 6rem));

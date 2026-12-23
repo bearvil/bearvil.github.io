@@ -26,6 +26,7 @@ window.BEARVIL_PAGE = true;   // tells theme.js that entrances are taken care of
    and Japanese have no spaces and strict line-breaking rules: the heading
    stays whole there and rises as one piece. */
 function splitHeading(heading) {
+  if (heading.querySelector('.w')) return;   // already split, not translated
   heading.classList.add('is-split');
   const whole = /^(zh|ja)/.test(root.lang);
   heading.classList.toggle('is-whole', whole);

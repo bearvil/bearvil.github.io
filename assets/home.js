@@ -37,5 +37,7 @@ update();
 
 links.forEach((a, i) => a.addEventListener('click', e => {
   e.preventDefault();
+  items[i].tabIndex = -1;   // the next Tab goes on from the project, not from the list
+  items[i].focus({ preventScroll: true });
   items[i].scrollIntoView({ behavior: calmMotion.matches ? 'instant' : 'smooth' });
 }));

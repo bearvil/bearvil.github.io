@@ -179,6 +179,7 @@ class SiteFooter extends HTMLElement {
     this.dataset.rendered = 'true';
 
     const compact = this.hasAttribute('compact');
+    const h = compact ? 'h2' : 'h3';   // no level is skipped without the contact heading
     if (compact) this.classList.add('site-footer--compact');
     this.innerHTML = `
       <footer class="site-footer">
@@ -195,15 +196,15 @@ class SiteFooter extends HTMLElement {
               <p data-i18n="footer.tagline">Calm, private software from an independent studio of one.</p>
             </div>
             <nav aria-labelledby="footer-explore">
-              <h3 id="footer-explore" data-i18n="footer.explore">Explore</h3>
+              <${h} class="site-footer__h" id="footer-explore" data-i18n="footer.explore">Explore</${h}>
               <div class="big">${NAV_LINKS.map(l => navLink(l)).join('')}</div>
             </nav>
             <nav aria-labelledby="footer-projects">
-              <h3 id="footer-projects" data-i18n="nav.work">Projects</h3>
+              <${h} class="site-footer__h" id="footer-projects" data-i18n="nav.work">Projects</${h}>
               ${PROJECTS.map(p => `<a href="${p.href}">${p.name}</a>`).join('')}
             </nav>
             <nav aria-labelledby="footer-privacy">
-              <h3 id="footer-privacy" data-i18n="nav.privacy">Privacy policies</h3>
+              <${h} class="site-footer__h" id="footer-privacy" data-i18n="nav.privacy">Privacy policies</${h}>
               ${PROJECTS.map(policyLink).join('')}
             </nav>
             <small>&copy; ${new Date().getFullYear()} Bearvil</small>
