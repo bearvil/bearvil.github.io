@@ -65,6 +65,9 @@ meets the line in the next one, in the hero and in the footer.
 - `.line` starts a section on a parallel across the full window.
 - `<svg class="globe" data-globe>` on a page top draws the curved grid; `page.js` fills
   it so it ends exactly on the frame lines. The footer uses `data-globe="south"`.
+- In the dark theme, `contact.css` runs one glow across the line between the page top
+  and the footer: both draw the same ellipse (`--seam-glow`, `--seam-drop`), so change
+  its size or position only through those two properties.
 
 When you add a column line, **keep it out of the layout**: use an absolutely
 positioned pseudo-element, or a `border-left` on a grid cell with

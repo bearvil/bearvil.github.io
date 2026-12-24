@@ -5,3 +5,21 @@
 
 .page-top { min-height: 78svh; }
 .after { color: var(--color-text-muted); margin-top: 2rem; }
+
+/* Dark theme: the page top and the footer meet in the same color, so one glow runs
+   through both. Each draws the same ellipse, centered just below the line between
+   them. In the light theme the footer is a sea of its own and keeps its edge. */
+[data-theme="dark"] {
+  --seam-glow: 60% 70svh;
+  --seam-drop: 6svh;
+}
+[data-theme="dark"] .page-top {
+  background:
+    radial-gradient(var(--seam-glow) at 78% calc(100% + var(--seam-drop)), var(--color-glow), transparent 70%),
+    var(--color-bg);
+}
+[data-theme="dark"] .site-footer {
+  background:
+    radial-gradient(var(--seam-glow) at 78% var(--seam-drop), var(--color-glow), transparent 70%) border-box,
+    var(--footer-bg) border-box;
+}
